@@ -72,18 +72,18 @@
             <div class="card-content" style="padding-left: 0.0rem; padding-top: 0.5rem; padding-right: 0.5rem; margin-left: 0px;">
               <div class="media" style="align-items: center;">
                 <div class="media-left">
-                  <figure class="image is-24x24">
+                  <figure class="image is-20x20">
                     <a href="{% url 'profile' post_item.user.username %}" onclick="event.stopPropagation();" style="-webkit-tap-highlight-color: transparent;">
                       <img class="is-rounded"
                         src="{% if post_item.user.profile.picture %}{{ post_item.user.profile.picture.url }}{% else %}https://bulma.io/assets/images/placeholders/24x24.png{% endif %}"
-                        style="width: 24px; height: 24px; object-fit: cover;">
+                        style="width: 20px; height: 20px; object-fit: cover;">
                     </a>
                   </figure>
                 </div>
                 <div class="media-content" style="margin-left: -10px;">
                   <a href="{% url 'profile' post_item.user.username %}" onclick="event.stopPropagation();" style="-webkit-tap-highlight-color: transparent;">
                     <p class="title is-4" style="font-size: 11.3px; font-weight: 400; 
-                    margin: 0px; color: rgb(59, 59, 59); font-family: 'Inter', sans-serif;">
+                    margin: 0px; color: rgb(110, 110, 110); font-family: 'Inter', sans-serif;">
                       {% if post_item.user.profile.first_name %}
                         {{ post_item.user.profile.first_name }} {{ post_item.user.profile.last_name }}
                       {% else %}
@@ -113,7 +113,7 @@
                 </a>
               </div>
               <div style="margin-top: -20px;">
-                <time style="color: rgb(59, 59, 59); font-weight: 400; font-family: 'Inter', sans-serif; font-size: 10.5px;">
+                <time style="color: rgb(110, 110, 110); font-weight: 400; font-family: 'Inter', sans-serif; font-size: 10.5px;">
                   {{ post_item.posted }}
                 </time>
               </div>

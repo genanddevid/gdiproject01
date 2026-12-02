@@ -69,15 +69,15 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
           <div class="media" style="align-items: center; border-top: none; margin-bottom: 0.25rem;">
             <div class="media-left">
               <a href="{% url 'profile' post.user.username %}" onclick="event.stopPropagation();" style="-webkit-tap-highlight-color: transparent;">
-                <figure class="image is-20x20" style="margin: 0; line-height: 25px;">
+                <figure class="image is-24x24" style="margin: 0; line-height: 20px;">
 
                   {% if post.user.profile.picture %}
         <img class="is-rounded"
              src="{{ post.user.profile.picture.url }}"
-             style="width: 20px; height: 20px; object-fit: cover; background-color: #6d6d6d;">
+             style="width: 24px; height: 24px; object-fit: cover; background-color: #6d6d6d;">
       {% else %}
         <span class="material-icons"
-              style="width: 20px; height: 20px; font-size: 25px;
+              style="width: 24px; height: 24px; font-size: 30px;
                      display: flex; align-items: center; justify-content: center;
                      border-radius: 50%; background-color: #6d6d6d; color: #d9d9d9;">
           account_circle

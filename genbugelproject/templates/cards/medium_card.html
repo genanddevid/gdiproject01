@@ -99,10 +99,10 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
             </div>
           </div>
           <!-- Caption -->
-          <div class="leadcaption" style="margin-top: 7px; font-size: 14.15px; display: -webkit-box; -webkit-box-orient: vertical; 
+          <div class="leadcaption" style="margin-top: 7px; font-size: 14.95px; display: -webkit-box; -webkit-box-orient: vertical; 
           -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; text-overflow: ellipsis; line-height: 1.35em; 
           height: 2.9em;">
-            <a href="{{ post.get_absolute_url }}" style="font-weight: 400; color: rgb(0, 0, 0); letter-spacing: -0.1px; 
+            <a href="{{ post.get_absolute_url }}" style="font-weight: 400; color: rgb(0, 0, 0); letter-spacing: -0.3px; 
             font-family: 'Inter', sans-serif;">
               {{ post.caption }}
             </a>
@@ -110,7 +110,7 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
         </div>
         <!-- Time -->
         <time datetime="{{ post.posted|date:'c' }}" 
-              style="font-size: 10.5px; color: #878787; font-weight:100; font-family: 'Inter', sans-serif; margin-top: 0px; 
+              style="font-size: 11px; color: rgb(87, 87, 87); font-weight:100; letter-spacing: -0.2px; font-family: 'Inter', sans-serif; margin-top: 0px; 
               ">
           {{ post.posted }}
         </time>

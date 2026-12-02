@@ -101,12 +101,12 @@ margin-top: -20px !important;
                     font-weight:400;
                     font-family: 'Inter', sans-serif;
                     font-size: 13px;
-                    letter-spacing: -0.1px;
+                    letter-spacing: -0.3px;
                     margin: 0;
-                    color:rgb(59, 59, 59);"
+                    color:rgb(110, 110, 110);"
                   >{{ post_item.user.profile.first_name }} {{ post_item.user.profile.last_name }}</p>
                   {% else %}
-                  <p class="title is-4" style="font-weight:400; font-size: 13px; margin: 0;">{{ post_item.user.username }}</p>
+                  <p class="title is-4" style="font-weight:400; font-size: 13px; letter-spacing: -0.4px; margin: 0;">{{ post_item.user.username }}</p>
                   {% endif %}
                   <!--<p class="subtitle is-6">@{{ post_item.user.username }}</p>-->
                 </a>
@@ -119,7 +119,7 @@ margin-top: -20px !important;
               <a href="{% url 'postdetails' post_item.id %}" style="
                 
                 font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif; color: rgb(31, 31, 31);
-                letter-spacing: -0.7px; 
+                letter-spacing: -0.8px; 
                 -webkit-tap-highlight-color: transparent;
                 
                 ">
@@ -130,7 +130,7 @@ margin-top: -20px !important;
               <a href="#">#responsive</a>-->    
               
               <div class="timeset" style="margin-top: -15px;">
-                <time datetime="2016-1-1" style="color: rgb(59, 59, 59); font-weight:400; font-family: 'Inter', sans-serif;
+                <time datetime="2016-1-1" style="color: rgb(110, 110, 110); font-weight:400; letter-spacing: -0.2px; font-family: 'Inter', sans-serif;
                   font-size: 10.9px;">{{ post_item.posted }}</time>
               </div>
             </div>

@@ -86,7 +86,7 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
                 </figure>
               </a>                           
             </div>
-            <div class="media-content" style="margin-left: -10px; overflow: hidden; align-self: center;">
+            <div class="media-content" style="margin-left: -10px; margin-top: 0px; overflow: hidden; align-self: center;">
               <a href="{% url 'profile' post.user.username %}" onclick="event.stopPropagation();" style="-webkit-tap-highlight-color: transparent;">
                 {% if post.user.profile.first_name %}
                 <p class="title is-4" style="color:rgb(87, 87, 87); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">

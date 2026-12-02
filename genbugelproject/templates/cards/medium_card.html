@@ -63,7 +63,7 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
 
       <!-- Right: Text section -->
       <div style="display: flex; flex-direction: column; justify-content: space-between; margin-left: 15px; 
-      height: 90px; flex: 1;">
+      height: 100px; flex: 1;">
         <!-- Top section: User image and name, then caption -->
         <div class="content" style="margin-top: -13px;">
           <div class="media" style="align-items: center; border-top: none; margin-bottom: 0.25rem;">
@@ -86,7 +86,7 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
                 </figure>
               </a>                           
             </div>
-            <div class="media-content" style="margin-left: -10px; overflow: hidden;">
+            <div class="media-content" style="margin-left: -10px; overflow: hidden; align-self: center;">
               <a href="{% url 'profile' post.user.username %}" onclick="event.stopPropagation();" style="-webkit-tap-highlight-color: transparent;">
                 {% if post.user.profile.first_name %}
                 <p class="title is-4" style="color:rgb(87, 87, 87); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">

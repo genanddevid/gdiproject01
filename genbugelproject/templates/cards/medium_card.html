@@ -86,20 +86,20 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
                 </figure>
               </a>                           
             </div>
-            <div class="media-content" style="margin-left: -10px; margin-top: -2px; overflow: hidden; align-self: center;">
+            <div class="media-content" style="margin-left: -10px; margin-top: -3px; overflow: hidden; align-self: center;">
               <a href="{% url 'profile' post.user.username %}" onclick="event.stopPropagation();" style="-webkit-tap-highlight-color: transparent;">
                 {% if post.user.profile.first_name %}
-                <p class="title is-4" style="color:rgb(100, 100, 100); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">
+                <p class="title is-4" style="color:rgb(107, 107, 107); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">
                   {{ post.user.profile.first_name }} {{ post.user.profile.last_name }}
                 </p>
                 {% else %}
-                <p class="title is-4" style="color:rgb(100, 100, 100); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">{{ post.user.username }}</p>
+                <p class="title is-4" style="color:rgb(107, 107, 107); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">{{ post.user.username }}</p>
                 {% endif %}
               </a>
             </div>
           </div>
           <!-- Caption -->
-          <div class="leadcaption" style="margin-top: 0px; font-size: 15.20px; display: -webkit-box; -webkit-box-orient: vertical; 
+          <div class="leadcaption" style="margin-top: 0px; font-size: 15.15px; display: -webkit-box; -webkit-box-orient: vertical; 
           -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; text-overflow: ellipsis; line-height: 1.35em; 
           height: 2.9em;">
             <a href="{{ post.get_absolute_url }}" style="font-weight: 400; color: rgb(0, 0, 0); letter-spacing: -0.6px; 
@@ -110,7 +110,7 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
        
         <!-- Time -->
         <time datetime="{{ post.posted|date:'c' }}" 
-              style="margin-top: 2px; font-size: 11px; color: rgb(100, 100, 100); font-weight:100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif; margin-top: 0px; 
+              style="margin-top: 5px; font-size: 11px; color: rgb(107, 107, 107); font-weight:100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif; margin-top: 0px; 
               ">
           {{ post.posted }}
         </time>

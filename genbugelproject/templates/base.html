@@ -2677,9 +2677,9 @@ document.getElementById('writeword-btn').addEventListener('click', function(e) {
   function unavailableCardHtml(link) {
     const safeLink = (link || '').replace(/"/g, '&quot;');
     return `
-      <div style="border:1px solid #e5e5e5; border-radius:12px; padding:22px 18px; text-align:center; background:#fafafa; font-family:'Inter',sans-serif; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;">
+      <div style="border:1px solid #000000; border-radius:12px; padding:22px 18px; text-align:center; background:#000000; font-family:'Inter',sans-serif; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;">
         <span class="material-icons" style="font-size:28px; color:#bbb;">link_off</span>
-        <p style="font-size:14px; font-weight:600; color:#555; margin:8px 0 4px;">This post is no longer available</p>
+        <p style="font-size:14px; font-weight:600; color:#fff; margin:8px 0 4px;">This post is no longer available</p>
         <p style="font-size:12px; color:#999; margin:0 0 12px;">It may have been deleted or made private.</p>
         ${safeLink ? `<a href="${safeLink}" target="_blank" rel="noopener" style="font-size:13px; color:#0d5cab; text-decoration:underline; -webkit-tap-highlight-color:transparent;">View original</a>` : ''}
       </div>`;

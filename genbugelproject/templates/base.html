@@ -2672,6 +2672,79 @@ document.getElementById('writeword-btn').addEventListener('click', function(e) {
 {% endif %}
 
 
+<script>
+(function() {
+  function unavailableCardHtml(link) {
+    const safeLink = (link || '').replace(/"/g, '&quot;');
+    return `
+      <div style="border:1px solid #e5e5e5; border-radius:12px; padding:22px 18px; text-align:center; background:#fafafa; font-family:'Inter',sans-serif; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;">
+        <span class="material-icons" style="font-size:28px; color:#bbb;">link_off</span>
+        <p style="font-size:14px; font-weight:600; color:#555; margin:8px 0 4px;">This post is no longer available</p>
+        <p style="font-size:12px; color:#999; margin:0 0 12px;">It may have been deleted or made private.</p>
+        ${safeLink ? `<a href="${safeLink}" target="_blank" rel="noopener" style="font-size:13px; color:#0d5cab; text-decoration:underline; -webkit-tap-highlight-color:transparent;">View original</a>` : ''}
+      </div>`;
+  }
+
+  function embedLooksHealthy(wrapper) {
+    const iframe = wrapper.querySelector('iframe');
+    return !!iframe && iframe.getBoundingClientRect().height >= 60;
+  }
+
+  function watchInstagramWrapper(wrapper) {
+    if (wrapper.dataset.igWatched) return;
+    wrapper.dataset.igWatched = '1';
+
+    const blockquote = wrapper.querySelector('blockquote.instagram-media');
+    const link = blockquote ? blockquote.getAttribute('data-instgrm-permalink') : '';
+    const embedBox = wrapper.firstElementChild;
+    const startedAt = Date.now();
+    let card = null;
+    let retried = false;
+
+    function check() {
+      if (!wrapper.isConnected) return;
+      const elapsed = Date.now() - startedAt;
+
+      if (embedLooksHealthy(wrapper)) {
+        if (card) {
+          card.remove();
+          card = null;
+          embedBox.style.position = '';
+          embedBox.style.visibility = '';
+          embedBox.style.pointerEvents = '';
+        }
+      } else if (elapsed >= 8000 && !card) {
+        embedBox.style.position = 'absolute';
+        embedBox.style.visibility = 'hidden';
+        embedBox.style.pointerEvents = 'none';
+        card = document.createElement('div');
+        card.style.cssText = 'width:100%; max-width:400px;';
+        card.innerHTML = unavailableCardHtml(link);
+        wrapper.appendChild(card);
+      } else if (!retried && elapsed >= 4000 && !wrapper.querySelector('iframe') && window.instgrm && window.instgrm.Embeds) {
+        retried = true;
+        window.instgrm.Embeds.process();
+      }
+
+      if (elapsed < 30000) setTimeout(check, 2000);
+    }
+    setTimeout(check, 2000);
+  }
+
+  const igObserver = new MutationObserver(function(mutations) {
+    mutations.forEach(function(m) {
+      m.addedNodes.forEach(function(node) {
+        if (node.nodeType !== 1) return;
+        if (node.matches && node.matches('.instagram-wrapper')) watchInstagramWrapper(node);
+        if (node.querySelectorAll) node.querySelectorAll('.instagram-wrapper').forEach(watchInstagramWrapper);
+      });
+    });
+  });
+  igObserver.observe(document.body, { childList: true, subtree: true });
+  document.querySelectorAll('.instagram-wrapper').forEach(watchInstagramWrapper);
+})();
+</script>
+
 
 </body>
 

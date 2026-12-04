@@ -2706,7 +2706,13 @@ document.getElementById('writeword-btn').addEventListener('click', function(e) {
     wrapper.dataset.igWatched = '1';
 
     const blockquote = wrapper.querySelector('blockquote.instagram-media');
-    const link = blockquote ? blockquote.getAttribute('data-instgrm-permalink') : '';
+    let link = wrapper.getAttribute('data-link') || '';
+    if (!link && blockquote) link = blockquote.getAttribute('data-instgrm-permalink') || '';
+    if (!link) {
+      const iframe = wrapper.querySelector('iframe');
+      const m = iframe && iframe.src.match(/instagram\.com\/((?:p|reel|reels|tv)\/[^\/?#]+)/);
+      if (m) link = 'https://www.instagram.com/' + m[1] + '/';
+    }
     const embedBox = wrapper.firstElementChild;
     const startedAt = Date.now();
     let card = null;

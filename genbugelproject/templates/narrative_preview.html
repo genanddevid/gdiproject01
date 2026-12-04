@@ -6,6 +6,11 @@
 {% block content %}
 
 <style>
+  html, body {
+    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+  }
   @media (max-width: 768px) {
     .mobile-fullwidth-image-container {
       width: 100vw;
@@ -58,6 +63,21 @@
       margin-left: auto !important;
       margin-right: auto !important;
       text-align: center !important;
+    }
+    .instagram-wrapper {
+      max-width: 100% !important;
+      overflow: hidden !important;
+    }
+    .instagram-wrapper > div {
+      display: block !important;
+      margin: 0 auto !important;
+      max-width: 100% !important;
+    }
+    .instagram-wrapper .instagram-media,
+    .instagram-wrapper iframe {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
     }
 }
 

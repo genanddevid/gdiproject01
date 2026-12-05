@@ -38,6 +38,17 @@ class NarrativeBuilderForm(forms.ModelForm):
         model = Post
         fields = ('caption', 'content', 'tag', 'link1', 'link2', 'picture')
 
+    def _trim_tiktok_link(self, value):
+        if value and 'tiktok.com' in value:
+            value = value.split('?')[0].split('#')[0]
+        return value
+
+    def clean_link1(self):
+        return self._trim_tiktok_link(self.cleaned_data.get('link1'))
+
+    def clean_link2(self):
+        return self._trim_tiktok_link(self.cleaned_data.get('link2'))
+
 
 
 

@@ -440,27 +440,52 @@ def get_matching_ad(post):
 
 
 def get_tiktok_thumbnail(url):
-    """Resolve TikTok short URL and fetch thumbnail via oEmbed"""
+    """Resolve TikTok short URL and fetch thumbnail via oEmbed (cached)"""
+    import hashlib
+    import requests as req
+
+    if not url:
+        return None
+
+    clean_url = url.split('?')[0].split('#')[0]
+    cache_key = 'tiktok_oembed_' + hashlib.md5(clean_url.encode()).hexdigest()
+
+    cached = cache.get(cache_key)
+    if cached == 'FAILED':
+        return None
+    if cached:
+        return cached
+
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36',
+        'Accept-Language': 'en-US,en;q=0.9',
+    }
+
     try:
-        import requests as req
-        
-        # Resolve short URLs like vt.tiktok.com
-        if 'vt.tiktok.com' in url or 'vm.tiktok.com' in url:
-            response = req.get(url, allow_redirects=True, timeout=5)
-            url = response.url
-        
-        # Call TikTok oEmbed API
-        oembed_url = f"https://www.tiktok.com/oembed?url={url}"
-        response = req.get(oembed_url, timeout=5)
-        data = response.json()
-        
-        return {
-            'thumbnail': data.get('thumbnail_url', ''),
-            'title': data.get('title', ''),
-            'url': url,
-        }
+        resolved = clean_url
+        if any(host in clean_url for host in ('vt.tiktok.com', 'vm.tiktok.com', 'tiktok.com/t/')):
+            r = req.get(clean_url, headers=headers, allow_redirects=True, timeout=5)
+            resolved = r.url.split('?')[0].split('#')[0]
+
+        resp = req.get('https://www.tiktok.com/oembed', params={'url': resolved}, headers=headers, timeout=5)
+        if resp.status_code != 200:
+            print(f"TikTok oEmbed HTTP {resp.status_code} for {resolved}: {resp.text[:200]}")
+            cache.set(cache_key, 'FAILED', 600)
+            return None
+
+        data = resp.json()
+        thumbnail = data.get('thumbnail_url', '')
+        if not thumbnail:
+            print(f"TikTok oEmbed had no thumbnail for {resolved}: {str(data)[:200]}")
+            cache.set(cache_key, 'FAILED', 600)
+            return None
+
+        result = {'thumbnail': thumbnail, 'title': data.get('title', ''), 'url': resolved}
+        cache.set(cache_key, result, 6 * 3600)
+        return result
     except Exception as e:
-        print(f"TikTok oEmbed failed: {e}")
+        print(f"TikTok oEmbed failed for {clean_url}: {e}")
+        cache.set(cache_key, 'FAILED', 600)
         return None
 
 

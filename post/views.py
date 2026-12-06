@@ -679,6 +679,11 @@ def preview_narrative(request, post_id=None):
             })
 
 
+    if request.method == "POST" and not post_id:
+        return render(request, 'narrativebuilder.html', {
+            'form': form,
+            'active_page': 'narrativebuilder',
+        })
     if post_id:
         return redirect('edit_post', post_id=post_id)
     return redirect('narrativebuilder')

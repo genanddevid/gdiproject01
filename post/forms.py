@@ -38,16 +38,24 @@ class NarrativeBuilderForm(forms.ModelForm):
         model = Post
         fields = ('caption', 'content', 'tag', 'link1', 'link2', 'picture')
 
-    def _trim_tiktok_link(self, value):
-        if value and 'tiktok.com' in value:
+    def _clean_embed_link(self, value):
+        from urllib.parse import urlparse
+        if not value:
+            return value
+        host = (urlparse(value).hostname or '').lower()
+        supported = ('instagram.com', 'instagr.am', 'tiktok.com', 'youtube.com', 'youtu.be', 'twitter.com', 'x.com')
+        if not any(host == h or host.endswith('.' + h) for h in supported):
+            raise forms.ValidationError("Please paste a link from Instagram, TikTok, X or YouTube.")
+        if 'tiktok.com' in host:
             value = value.split('?')[0].split('#')[0]
         return value
 
     def clean_link1(self):
-        return self._trim_tiktok_link(self.cleaned_data.get('link1'))
+        return self._clean_embed_link(self.cleaned_data.get('link1'))
 
     def clean_link2(self):
-        return self._trim_tiktok_link(self.cleaned_data.get('link2'))
+        return self._clean_embed_link(self.cleaned_data.get('link2'))
+
 
 
 

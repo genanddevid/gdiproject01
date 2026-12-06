@@ -180,6 +180,13 @@ color:#222222; font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', s
         </p>
         {% endif %}
       </a>
+      {% elif tiktok1 and tiktok1.video_id %}
+      <div style="max-width: 325px; margin: 20px auto;">
+        <iframe src="https://www.tiktok.com/player/v1/{{ tiktok1.video_id }}?embed_from=oembed&music_info=1"
+                width="100%" height="578" loading="lazy"
+                allow="fullscreen; encrypted-media"
+                style="border: 0; border-radius: 12px; display: block;"></iframe>
+      </div>
       {% else %}
       <div style="text-align: center; margin: 20px auto; max-width: 380px;">
         <a href="{{ post.link1 }}" target="_blank"
@@ -273,6 +280,13 @@ color:#222222; font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', s
         </p>
         {% endif %}
       </a>
+      {% elif tiktok2 and tiktok2.video_id %}
+      <div style="max-width: 325px; margin: 20px auto;">
+        <iframe src="https://www.tiktok.com/player/v1/{{ tiktok2.video_id }}?embed_from=oembed&music_info=1"
+                width="100%" height="578" loading="lazy"
+                allow="fullscreen; encrypted-media"
+                style="border: 0; border-radius: 12px; display: block;"></iframe>
+      </div>
       {% else %}
       <div style="text-align: center; margin: 20px auto; max-width: 380px;">
         <a href="{{ post.link2 }}" target="_blank"

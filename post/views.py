@@ -440,7 +440,7 @@ def get_matching_ad(post):
 
 
 def get_tiktok_thumbnail(url):
-    """Resolve TikTok short URL and fetch thumbnail via oEmbed (cached)"""
+    """Resolve a TikTok link and return its video id, used for TikTok's own embedded player."""
     import hashlib
     import requests as req
 
@@ -448,7 +448,7 @@ def get_tiktok_thumbnail(url):
         return None
 
     clean_url = url.split('?')[0].split('#')[0]
-    cache_key = 'tiktok_oembed_' + hashlib.md5(clean_url.encode()).hexdigest()
+    cache_key = 'tiktok_player_' + hashlib.md5(clean_url.encode()).hexdigest()
 
     cached = cache.get(cache_key)
     if cached == 'FAILED':
@@ -467,26 +467,20 @@ def get_tiktok_thumbnail(url):
             r = req.get(clean_url, headers=headers, allow_redirects=True, timeout=5)
             resolved = r.url.split('?')[0].split('#')[0]
 
-        resp = req.get('https://www.tiktok.com/oembed', params={'url': resolved}, headers=headers, timeout=5)
-        if resp.status_code != 200:
-            print(f"TikTok oEmbed HTTP {resp.status_code} for {resolved}: {resp.text[:200]}")
+        match = re.search(r'/video/(\d+)', resolved)
+        if not match:
+            print(f"TikTok link has no video id: {resolved}")
             cache.set(cache_key, 'FAILED', 600)
             return None
 
-        data = resp.json()
-        thumbnail = data.get('thumbnail_url', '')
-        if not thumbnail:
-            print(f"TikTok oEmbed had no thumbnail for {resolved}: {str(data)[:200]}")
-            cache.set(cache_key, 'FAILED', 600)
-            return None
-
-        result = {'thumbnail': thumbnail, 'title': data.get('title', ''), 'url': resolved}
+        result = {'thumbnail': '', 'title': '', 'url': resolved, 'video_id': match.group(1)}
         cache.set(cache_key, result, 6 * 3600)
         return result
     except Exception as e:
-        print(f"TikTok oEmbed failed for {clean_url}: {e}")
+        print(f"TikTok link resolve failed for {clean_url}: {e}")
         cache.set(cache_key, 'FAILED', 600)
         return None
+
 
 
 

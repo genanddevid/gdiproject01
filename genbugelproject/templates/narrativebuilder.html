@@ -12,7 +12,18 @@
       
       <div class="card-content">
         <form method="post" action="" enctype="multipart/form-data" role="form">
-          {% csrf_token %}        
+          {% csrf_token %} 
+          {% if form.errors %}
+          <div style="background:#fdecea; color:#a41c1c; padding:12px 14px; border-radius:8px; font-size:13px; margin:12px 0;">
+            <strong>Please fix the following before continuing:</strong>
+            <ul style="margin:6px 0 0 18px;">
+              {% for field in form %}{% for error in field.errors %}
+                <li>{{ field.label|default:field.name }}: {{ error }}</li>
+              {% endfor %}{% endfor %}
+              {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+            </ul>
+          </div>
+          {% endif %}   
 
           <div class="field">
             <div id="captionPreview" class="preview-container" >Your headline will preview here</div>

@@ -679,7 +679,13 @@ def preview_narrative(request, post_id=None):
             })
 
 
-    if request.method == "POST" and not post_id:
+    if request.method == "POST":
+        if post_id:
+            return render(request, 'narrativebuilder.html', {
+                'form': form,
+                'edit_mode': True,
+                'post': instance,
+            })
         return render(request, 'narrativebuilder.html', {
             'form': form,
             'active_page': 'narrativebuilder',
@@ -687,7 +693,6 @@ def preview_narrative(request, post_id=None):
     if post_id:
         return redirect('edit_post', post_id=post_id)
     return redirect('narrativebuilder')
-
 
 @login_required
 def like(request, post_id):

@@ -217,6 +217,18 @@ def tiktok_cover_missing(form, request, snapshot):
     return missing
 
 
+def attach_tiktok_covers(post, form, request):
+    """Attach uploaded TikTok cover photos directly, whatever the form's field list says."""
+    for n in ('1', '2'):
+        cover_file = request.FILES.get(f'tiktok_cover{n}')
+        link = form.cleaned_data.get(f'link{n}') or ''
+        if cover_file and 'tiktok.com' in link:
+            try:
+                small = shrink_cover(cover_file)
+            except Exception as e:
+                print(f"Cover photo could not be read: {e}")
+                continue
+            getattr(post, f'tiktok_cover{n}').save(f"cover{n}.jpg", small, save=False)
 
 
 
@@ -624,6 +636,7 @@ def NarrativeBuilder(request):
         if form.is_valid() and not tiktok_cover_missing(form, request, {}):
             post_instance = form.save(commit=False)
             post_instance.user = request.user
+            attach_tiktok_covers(post_instance, form, request)
             post_instance.save()
             request.session.pop('preview_data', None)
             return redirect(reverse('profile', kwargs={'username': request.user.username}))
@@ -817,7 +830,9 @@ def edit_post(request, post_id):
     if request.method == 'POST':
         form = NarrativeBuilderForm(request.POST, request.FILES, instance=post)
         if form.is_valid() and not tiktok_cover_missing(form, request, snapshot):
-            form.save()
+            updated = form.save(commit=False)
+            attach_tiktok_covers(updated, form, request)
+            updated.save()
             request.session.pop('preview_data', None)
             return redirect('profile', username=request.user.username)
     else:

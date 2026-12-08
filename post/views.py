@@ -22,7 +22,7 @@ import requests
 from bs4 import BeautifulSoup
 
 # Models
-from post.models import Post, Stream, Tag, Likes, PostView, SavedItem, ApprovedTagAuthor
+from post.models import Post, Stream, Tag, Likes, PostView, SavedItem, ApprovedTagAuthor, shrink_cover
 from authy.models import Profile
 from django.contrib.auth.models import User
 from comment.models import Comment
@@ -187,6 +187,34 @@ def get_recommendations(post, user):
         return fallback[:3], fallback[3:]
 
 
+def _strip_query(url):
+    return (url or '').split('?')[0].split('#')[0]
+
+
+def snapshot_tiktok(instance):
+    if not instance:
+        return {}
+    return {
+        '1': {'link': instance.link1 or ''},
+        '2': {'link': instance.link2 or ''},
+    }
+
+
+def tiktok_cover_missing(form, request, snapshot):
+    """A new or changed TikTok link needs a cover photo. Adds an error and returns True if missing."""
+    missing = False
+    for n in ('1', '2'):
+        link = form.cleaned_data.get(f'link{n}') or ''
+        if 'tiktok.com' not in link:
+            continue
+        if request.FILES.get(f'tiktok_cover{n}'):
+            continue
+        before = snapshot.get(n)
+        if before and _strip_query(before['link']) == _strip_query(link):
+            continue
+        form.add_error(f'link{n}', "Please add a cover photo for this TikTok video.")
+        missing = True
+    return missing
 
 
 
@@ -473,7 +501,12 @@ def get_tiktok_thumbnail(url):
             cache.set(cache_key, 'FAILED', 600)
             return None
 
-        result = {'thumbnail': '', 'title': '', 'url': resolved, 'video_id': match.group(1)}
+        handle_match = re.search(r'tiktok\.com/(@[^/?#]+)', resolved)
+        result = {
+            'thumbnail': '', 'title': '', 'url': resolved,
+            'video_id': match.group(1),
+            'handle': handle_match.group(1) if handle_match else '',
+        }
         cache.set(cache_key, result, 6 * 3600)
         return result
     except Exception as e:
@@ -588,7 +621,7 @@ def post_modal(request, post_id):
 def NarrativeBuilder(request):
     if request.method == "POST":
         form = NarrativeBuilderForm(request.POST, request.FILES)
-        if form.is_valid():
+        if form.is_valid() and not tiktok_cover_missing(form, request, {}):
             post_instance = form.save(commit=False)
             post_instance.user = request.user
             post_instance.save()
@@ -618,10 +651,10 @@ def preview_narrative(request, post_id=None):
     instance = None
     if post_id:
         instance = get_object_or_404(Post, id=post_id, user=request.user)
-
+    snapshot = snapshot_tiktok(instance)
     if request.method == "POST":
         form = NarrativeBuilderForm(request.POST, request.FILES, instance=instance)
-        if form.is_valid():
+        if form.is_valid() and not tiktok_cover_missing(form, request, snapshot):
             request.session['preview_data'] = {
                 'caption': form.cleaned_data.get('caption'),
                 'content': form.cleaned_data.get('content'),
@@ -630,7 +663,6 @@ def preview_narrative(request, post_id=None):
                 'link2': form.cleaned_data.get('link2'),
                 'post_id': str(post_id) if post_id else None,
             }
-
             temp_image_url = None
             if 'picture' in request.FILES:
                 picture_file = request.FILES['picture']
@@ -639,24 +671,33 @@ def preview_narrative(request, post_id=None):
                 temp_image_url = default_storage.url(saved_path)
                 request.session['preview_data']['picture'] = saved_path
             elif instance and instance.picture:
-                temp_image_url = instance.picture.url    
+                temp_image_url = instance.picture.url
+
+            # TikTok cover photos: shrink now, keep in temp storage until the writer publishes
+            cover_urls = {}
+            for n in ('1', '2'):
+                cover_link = form.cleaned_data.get(f'link{n}') or ''
+                if 'tiktok.com' not in cover_link:
+                    continue
+                cover_file = request.FILES.get(f'tiktok_cover{n}')
+                if cover_file:
+                    saved_cover = default_storage.save(f"temp/{uuid.uuid4()}_cover{n}.jpg", shrink_cover(cover_file))
+                    request.session['preview_data'][f'tiktok_cover{n}'] = saved_cover
+                    cover_urls[n] = default_storage.url(saved_cover)
+                elif instance and getattr(instance, f'tiktok_cover{n}'):
+                    cover_urls[n] = getattr(instance, f'tiktok_cover{n}').url
 
             post = form.save(commit=False)
             post.user = request.user
-
             raw_paragraphs = re.split(r'\n\s*\n+', post.content.strip())
             paragraphs = [p.strip() for p in raw_paragraphs if p.strip()]
-
             if post.link1 and post.link2:
                 split_parts = divide_content(paragraphs, parts=3)
             elif post.link1:
                 split_parts = divide_content(paragraphs, parts=2)
             else:
                 split_parts = [paragraphs]
-
             split_parts = ['\n\n'.join(part) if isinstance(part, list) else part for part in split_parts if part]
-
-            # TikTok thumbnail fetching for preview
             tiktok1 = None
             tiktok2 = None
             link1 = form.cleaned_data.get('link1', '')
@@ -665,7 +706,6 @@ def preview_narrative(request, post_id=None):
                 tiktok1 = get_tiktok_thumbnail(link1)
             if link2 and 'tiktok.com' in link2:
                 tiktok2 = get_tiktok_thumbnail(link2)
-
             return render(request, 'narrative_preview.html', {
                 'post': post,
                 'image_url': temp_image_url,
@@ -676,9 +716,9 @@ def preview_narrative(request, post_id=None):
                 'content3': split_parts[2] if len(split_parts) >= 3 else '',
                 'tiktok1': tiktok1,
                 'tiktok2': tiktok2,
+                'cover1_url': cover_urls.get('1'),
+                'cover2_url': cover_urls.get('2'),
             })
-
-
     if request.method == "POST":
         if post_id:
             return render(request, 'narrativebuilder.html', {
@@ -693,6 +733,7 @@ def preview_narrative(request, post_id=None):
     if post_id:
         return redirect('edit_post', post_id=post_id)
     return redirect('narrativebuilder')
+
 
 @login_required
 def like(request, post_id):
@@ -760,10 +801,10 @@ def delete_post(request, post_id):
 @login_required
 def edit_post(request, post_id):
     post = get_object_or_404(Post, id=post_id, user=request.user)
-
+    snapshot = snapshot_tiktok(post)
     if request.method == 'POST':
         form = NarrativeBuilderForm(request.POST, request.FILES, instance=post)
-        if form.is_valid():
+        if form.is_valid() and not tiktok_cover_missing(form, request, snapshot):
             form.save()
             request.session.pop('preview_data', None)
             return redirect('profile', username=request.user.username)
@@ -810,6 +851,10 @@ def finalize_edit(request, post_id):
 
     if request.method == 'POST' and preview_data:
         picture_path = preview_data.pop('picture', None)
+        cover_paths = {
+            '1': preview_data.pop('tiktok_cover1', None),
+            '2': preview_data.pop('tiktok_cover2', None),
+        }
         form = NarrativeBuilderForm(data=preview_data, instance=post, allow_missing_picture=True)
 
         if form.is_valid():
@@ -817,6 +862,10 @@ def finalize_edit(request, post_id):
             if picture_path:
                 with default_storage.open(picture_path, 'rb') as f:
                     updated_post.picture.save(picture_path.split('/')[-1], File(f))
+            for n, cover_path in cover_paths.items():
+                if cover_path:
+                    with default_storage.open(cover_path, 'rb') as f:
+                        getattr(updated_post, f'tiktok_cover{n}').save(cover_path.split('/')[-1], File(f), save=False)
             updated_post.save()
             try:
                 auto_tag_post(updated_post)
@@ -834,7 +883,12 @@ def finalize_new_post(request):
 
     if request.method == 'POST' and preview_data:
         picture_path = preview_data.pop('picture', None)
+        cover_paths = {
+            '1': preview_data.pop('tiktok_cover1', None),
+            '2': preview_data.pop('tiktok_cover2', None),
+        }
         form = NarrativeBuilderForm(data=preview_data, allow_missing_picture=True)
+
 
         if form.is_valid():
             post = form.save(commit=False)
@@ -842,6 +896,10 @@ def finalize_new_post(request):
             if picture_path:
                 with default_storage.open(picture_path, 'rb') as f:
                     post.picture.save(picture_path.split('/')[-1], File(f))
+            for n, cover_path in cover_paths.items():
+                if cover_path:
+                    with default_storage.open(cover_path, 'rb') as f:
+                        getattr(post, f'tiktok_cover{n}').save(cover_path.split('/')[-1], File(f), save=False)
             post.save()
             # Auto-tag in background — silent fail so publishing is never blocked
             try:

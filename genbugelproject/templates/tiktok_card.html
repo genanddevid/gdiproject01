@@ -1,0 +1,18 @@
+{% with href=tt.url|default:link %}
+<a href="{{ href }}" target="_blank" rel="noopener"
+   style="display:block; max-width:253px; margin:20px auto; text-decoration:none; -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;">
+  {% if cover_url %}
+  <div style="position:relative; border-radius:12px; overflow:hidden; background:#000;">
+    <img src="{{ cover_url }}" alt="TikTok video cover" style="width:100%; display:block;">
+    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.6); border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center;">
+      <span class="material-icons" style="color:#fff; font-size:36px;">play_arrow</span>
+    </div>
+  </div>
+  {% else %}
+  <div style="background:#000; color:#fff; border-radius:12px; padding:36px 16px; text-align:center;">
+    <span class="material-icons" style="font-size:44px;">play_circle_filled</span>
+  </div>
+  {% endif %}
+  <p style="font-size:13px; color:#444; margin-top:8px; text-align:center;">{% if tt.handle %}{{ tt.handle }} on TikTok{% else %}Watch on TikTok{% endif %}</p>
+</a>
+{% endwith %}

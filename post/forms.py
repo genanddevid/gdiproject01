@@ -33,10 +33,12 @@ class NarrativeBuilderForm(forms.ModelForm):
         }), required=False)        
 
     picture = forms.ImageField(required=True)
+    tiktok_cover1 = forms.ImageField(required=False)
+    tiktok_cover2 = forms.ImageField(required=False)
 
     class Meta:
         model = Post
-        fields = ('caption', 'content', 'tag', 'link1', 'link2', 'picture')
+        fields = ('caption', 'content', 'tag', 'link1', 'link2', 'picture', 'tiktok_cover1', 'tiktok_cover2')
 
     def _clean_embed_link(self, value):
         from urllib.parse import urlparse

@@ -259,12 +259,43 @@
               {{ form.link1 }}
             </p>
           </div>
+          <div id="tiktok-cover-wrap-1" style="display:none; text-align:center; margin: 4px 0 14px;">
+            <label for="tiktok-cover-input-1" class="custom-file-upload">Add TikTok cover photo</label>
+            <input type="file" name="tiktok_cover1" id="tiktok-cover-input-1" accept="image/*">
+            <p id="tiktok-cover-name-1" style="font-size:12px; color:#888; margin-top:6px;">{% if post.tiktok_cover1 %}Cover attached ✓ (add a new one to replace it){% else %}Screenshot of the video (required){% endif %}</p>
+          </div>
           <div class="field">
             <p class="control" style="display: flex;
   justify-content: center;">
               {{ form.link2 }}
             </p>
           </div>
+          <div id="tiktok-cover-wrap-2" style="display:none; text-align:center; margin: 4px 0 14px;">
+            <label for="tiktok-cover-input-2" class="custom-file-upload">Add TikTok cover photo</label>
+            <input type="file" name="tiktok_cover2" id="tiktok-cover-input-2" accept="image/*">
+            <p id="tiktok-cover-name-2" style="font-size:12px; color:#888; margin-top:6px;">{% if post.tiktok_cover2 %}Cover attached ✓ (add a new one to replace it){% else %}Screenshot of the video (required){% endif %}</p>
+          </div>
+          <script>
+          (function() {
+            [1, 2].forEach(function(n) {
+              const linkInput = document.querySelector('input[name="link' + n + '"]');
+              const wrap = document.getElementById('tiktok-cover-wrap-' + n);
+              const fileInput = document.getElementById('tiktok-cover-input-' + n);
+              const nameEl = document.getElementById('tiktok-cover-name-' + n);
+              if (!linkInput || !wrap) return;
+              function toggle() {
+                wrap.style.display = linkInput.value.indexOf('tiktok.com') !== -1 ? 'block' : 'none';
+              }
+              linkInput.addEventListener('input', toggle);
+              toggle();
+              if (fileInput && nameEl) {
+                fileInput.addEventListener('change', function() {
+                  if (fileInput.files && fileInput.files[0]) nameEl.textContent = '✓ ' + fileInput.files[0].name;
+                });
+              }
+            });
+          })();
+          </script>
 
 <!-- Instagram preview area -->
 <div id="instagramPreviewArea" style="display: flex; gap: 2px; margin-top: 20px;"></div>
@@ -364,7 +395,7 @@
     formaction="{% if edit_mode %}{% url 'preview_narrative' post.id %}{% else %}{% url 'preview_narrative' %}{% endif %}" 
     formmethod="post" 
     class="button is-yellow">
-    {% if edit_mode %}Preview{% else %}Preview Narrative{% endif %}
+    {% if edit_mode %}Preview Edited Narrative{% else %}Preview Narrative{% endif %}
   </button>
 </div>
 

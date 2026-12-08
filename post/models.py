@@ -31,6 +31,20 @@ class Tag(models.Model):
             self.slug = slugify(self.title)
         return super().save(*args, **kwargs)
 
+def shrink_cover(uploaded_file, max_side=720, quality=80):
+    """Turn an uploaded image into a small JPEG."""
+    from io import BytesIO
+    from PIL import Image, ImageOps
+    from django.core.files.base import ContentFile
+
+    uploaded_file.seek(0)
+    img = Image.open(uploaded_file)
+    img = ImageOps.exif_transpose(img).convert('RGB')
+    img.thumbnail((max_side, max_side))
+    buffer = BytesIO()
+    img.save(buffer, 'JPEG', quality=quality, optimize=True)
+    return ContentFile(buffer.getvalue())
+
 # Post model
 class Post(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -46,6 +60,26 @@ class Post(models.Model):
     likes = models.IntegerField(default=0)
     link1 = models.URLField(blank=False, null=True)
     link2 = models.URLField(blank=True, null=True)
+    tiktok_cover1 = models.ImageField(upload_to=user_directory_path, blank=True, null=True)
+    tiktok_cover2 = models.ImageField(upload_to=user_directory_path, blank=True, null=True)
+
+    @property
+    def tiktok_cover1_url(self):
+        return self.tiktok_cover1.url if self.tiktok_cover1 else ''
+
+    @property
+    def tiktok_cover2_url(self):
+        return self.tiktok_cover2.url if self.tiktok_cover2 else ''
+
+    def save(self, *args, **kwargs):
+        import os
+        for field_name in ('tiktok_cover1', 'tiktok_cover2'):
+            field_file = getattr(self, field_name)
+            if field_file and not field_file._committed:
+                base = os.path.splitext(os.path.basename(field_file.name))[0] or 'cover'
+                field_file.save(f"{base}.jpg", shrink_cover(field_file.file), save=False)
+        super().save(*args, **kwargs)
+
 
 
     def __str__(self):

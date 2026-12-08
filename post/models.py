@@ -34,8 +34,11 @@ class Tag(models.Model):
 def shrink_cover(uploaded_file, max_side=720, quality=80):
     """Turn an uploaded image into a small JPEG."""
     from io import BytesIO
-    from PIL import Image, ImageOps
+    from PIL import Image, ImageFile, ImageOps
     from django.core.files.base import ContentFile
+
+    # Some phone screenshots are missing a few bytes at the end; accept them.
+    ImageFile.LOAD_TRUNCATED_IMAGES = True
 
     uploaded_file.seek(0)
     img = Image.open(uploaded_file)

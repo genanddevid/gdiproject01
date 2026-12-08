@@ -681,7 +681,19 @@ def preview_narrative(request, post_id=None):
                     continue
                 cover_file = request.FILES.get(f'tiktok_cover{n}')
                 if cover_file:
-                    saved_cover = default_storage.save(f"temp/{uuid.uuid4()}_cover{n}.jpg", shrink_cover(cover_file))
+                    try:
+                        small_cover = shrink_cover(cover_file)
+                    except Exception as e:
+                        print(f"Cover photo could not be read: {e}")
+                        request.session.pop('preview_data', None)
+                        form.add_error(f'link{n}', "We couldn't read that cover photo. Please choose a different screenshot.")
+                        context = {'form': form}
+                        if post_id:
+                            context.update({'edit_mode': True, 'post': instance})
+                        else:
+                            context['active_page'] = 'narrativebuilder'
+                        return render(request, 'narrativebuilder.html', context)
+                    saved_cover = default_storage.save(f"temp/{uuid.uuid4()}_cover{n}.jpg", small_cover)
                     request.session['preview_data'][f'tiktok_cover{n}'] = saved_cover
                     cover_urls[n] = default_storage.url(saved_cover)
                 elif instance and getattr(instance, f'tiktok_cover{n}'):

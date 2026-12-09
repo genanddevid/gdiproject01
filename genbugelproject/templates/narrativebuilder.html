@@ -387,7 +387,7 @@
 
 
 <style>
-  .lead-photo {
+  .custom-file-upload {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -401,27 +401,7 @@
     background: #fafaf8;
     color: #111;
     text-align: left;
-    box-sizing: border-box;
-    margin: 0 auto;
-
   }
-  .custom-file-upload {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    width: 33.33%;
-    min-height: 30px;
-    padding: 5px 7px;
-    cursor: pointer;
-    border: 1px dashed #d6d6d2;
-    border-radius: 8px;
-    background: #fafaf8;
-    color: #111;
-    text-align: center;
-    box-sizing: border-box;
-    margin: 0 auto;
-}
 
   .custom-file-upload:hover {
     background: #f5f5f2;
@@ -456,11 +436,9 @@
   }
 </style>
 
+<label for="pick-file" class="custom-file-upload">
 
-
-<div class="lead-photo" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-
-<svg viewBox="0 0 64 64" fill="none"
+  <svg viewBox="0 0 64 64" fill="none"
        xmlns="http://www.w3.org/2000/svg">
 
     <path d="M53 24V48C53 51.3 50.3 54 47 54H12C8.7 54 6 51.3 6 48V15C6 11.7 8.7 9 12 9H35"
@@ -479,17 +457,17 @@
           stroke-linecap="round"/>
   </svg>
 
+  <div class="upload-text">
+    <div class="upload-title">+ Add lead photo</div>
+    <div class="upload-description">
+      Upload cover image (recommended)
+    </div>
+  </div>
 
+</label>
 
-    <label for="pick-file" class="custom-file-upload">
-        <div class="upload-text">
-            <div class="upload-title">+ Add lead photo</div>
-        </div>
-    </label>
+<input type="file" id="pick-file" accept="image/*">
 
-    <input type="file" id="pick-file" accept="image/*">
-
-</div>
 
 
 

@@ -21,15 +21,15 @@ class NarrativeBuilderForm(forms.ModelForm):
         
     
     link1 = forms.URLField(widget=forms.TextInput(attrs={
-        'style': 'font-size: 15px; font-family: consolas;',
+        'style': 'font-size: 13px; font-family: consolas;',
         'class': 'input is-medium',
-        'placeholder': 'Link 1'
+        'placeholder': '🔗 Paste social link here (e.g., Instagram, TikTok, X...)'
         }), required=True)
 
     link2 = forms.URLField(widget=forms.TextInput(attrs={
-        'style': 'font-size: 15px; font-family: consolas;',
+        'style': 'font-size: 13px; font-family: consolas;',
         'class': 'input is-medium',
-        'placeholder': 'Link 2 (optional)'
+        'placeholder': 'Add second link (optional)'
         }), required=False)        
 
     picture = forms.ImageField(required=True)

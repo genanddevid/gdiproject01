@@ -25,13 +25,20 @@
           </div>
           {% endif %}   
 
+          <style>
+            .headline-input::placeholder {
+              color: #4a4a4a; opacity: 1;}
+          </style>
           <div class="field">
+            <p style="font-family:'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #6e6e6e; margin-bottom: 6px;">
+            HEADLINE</p>
            <!--<div id="captionPreview" class="preview-container" >Your headline will preview here</div>-->
             <p class="control">              
               {{ form.caption }}
-              <span class="icon is-small is-left">
+              <!--<span class="icon is-small is-left">
                 <i class="fas fa-lock"></i>
-              </span>
+              </span>-->
             </p>            
           </div>
 

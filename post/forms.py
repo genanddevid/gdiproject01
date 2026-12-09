@@ -7,6 +7,7 @@ class NarrativeBuilderForm(forms.ModelForm):
     
     caption = forms.CharField(widget=forms.Textarea(attrs={
         'rows': '2',
+        'class': 'textarea headline-input',
         'style': (
             'font-size: 25px;'
             'font-family: Georgia, "Times New Roman", serif;'

@@ -75,18 +75,18 @@
                 align-items: center;
                 justify-content: center;
                 flex-shrink: 0;
-                width: 14px;
-                height: 14px;
+                width: 20px;
+                height: 20px;
                 border-radius: 50%;
                 background: conic-gradient(#555 0deg, #d5d8d5 0deg);
                 transition: background 0.15s ease;">
     <span style="
-                width: 8px;
-                height: 8px;
+                width: 12px;
+                height: 12px;
                 border-radius: 50%;
                 background: #f3f4f3;"></span>
   </span>
-  <span id="wordCountText">Word count 0 / 200</span>
+  <span id="wordCountText">0 / 200 words</span>
 </p>
 
             
@@ -732,12 +732,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const degrees = ratio * 360;
 
     wordRing.style.background = `conic-gradient(#555 ${degrees}deg, #d5d8d5 ${degrees}deg 360deg)`;
-    wordCountText.textContent = `Word count ${wordCount} / ${maxWords}`;
+    wordCountText.textContent = `${wordCount} / ${maxWords} words`;
 
     if (wordCount < maxWords) {
-      wordCountDisplay.style.color = "red";
+      wordCountDisplay.style.color = "#8a888";
     } else {
-      wordCountDisplay.style.color = "green";
+      wordCountDisplay.style.color = "#555";
     }
   }
 

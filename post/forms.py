@@ -10,7 +10,7 @@ class NarrativeBuilderForm(forms.ModelForm):
         'class': 'textarea headline-input',
         'style': (
             'font-size: 25px;'
-            'font-family: Georgia, "Times New Roman", serif;'
+            'font-family: Georgia, Times, "Times New Roman", serif;'
             'font-weight: 400;'
             'line-height: 1.25;'
             'letter-spacing: -0.8px;'
@@ -27,9 +27,19 @@ class NarrativeBuilderForm(forms.ModelForm):
         }), required=True)
 
     content = forms.CharField(widget=forms.Textarea(attrs={
-        'style': 'font-size: 16px; font-family: consolas; height: 80px;',
-        'class': 'input is-medium', 
-        'placeholder': 'Write your narrative...'
+        'rows': '20',
+        'style': (
+            'font-size: 16px;' 
+            'font-family: Georgia, Times, "Times New Roman", serif;'
+            'border: none;'
+            'box-shadow: none;'
+            'background: transparent;'
+            'padding-left: 0;'
+            'padding-right: 0;'
+            'resize: none;'
+        ),
+        'class': 'textarea', 
+        'placeholder': 'Ensure your narrative is at least 200 words in length'
         }), required=True)
 
     tag = forms.CharField(required=False, widget=forms.HiddenInput())

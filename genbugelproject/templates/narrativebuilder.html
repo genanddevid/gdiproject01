@@ -389,19 +389,18 @@
 <style>
   .custom-file-upload {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 15px;
     width: 100%;
-    min-height: 220px;
-    padding: 30px 15px;
+    min-height: 90px;
+    padding: 15px 20px;
     cursor: pointer;
     border: 2px dashed #d6d6d2;
-    border-radius: 25px;
+    border-radius: 16px;
     background: #fafaf8;
     color: #111;
-    text-align: center;
-    transition: background 0.2s ease;
+    text-align: left;
   }
 
   .custom-file-upload:hover {
@@ -409,22 +408,26 @@
   }
 
   .custom-file-upload svg {
-    width: 55px;
-    height: 55px;
-    margin-bottom: 20px;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
     color: #777773;
   }
 
+  .upload-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
   .upload-title {
-    font-size: 23px;
+    font-size: 17px;
     font-weight: 500;
-    margin-bottom: 12px;
     color: #111;
   }
 
   .upload-description {
-    font-size: 17px;
-    font-weight: 400;
+    font-size: 13px;
     color: #777773;
   }
 
@@ -454,12 +457,11 @@
           stroke-linecap="round"/>
   </svg>
 
-  <div class="upload-title">
-    + Add lead photo
-  </div>
-
-  <div class="upload-description">
-    Upload cover image (recommended)
+  <div class="upload-text">
+    <div class="upload-title">+ Add lead photo</div>
+    <div class="upload-description">
+      Upload cover image (recommended)
+    </div>
   </div>
 
 </label>

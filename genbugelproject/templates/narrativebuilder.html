@@ -54,7 +54,7 @@
         
             </p>
             <p id="wordCount" style="font-size: 12px; margin-top: 8px; color: #888; text-align: center;">
-                  Word count: 0 / 250
+                  Word count: 0 / 200
             </p>
 
             <!-- AI Writing Assistant -->
@@ -388,17 +388,6 @@
           
           <br> <br>
 
-<div class="field" style="display: flex;
-  justify-content: center;">
-  <button 
-    type="submit" 
-    formaction="{% if edit_mode %}{% url 'preview_narrative' post.id %}{% else %}{% url 'preview_narrative' %}{% endif %}" 
-    formmethod="post" 
-    class="button is-yellow">
-    {% if edit_mode %}Preview Edited Narrative{% else %}Preview Narrative{% endif %}
-  </button>
-</div>
-
 <style>
 .button.is-yellow {
   background-color: #ffffff;
@@ -408,7 +397,7 @@
    border-radius: 9px;
   
 }
-.button is-success {
+.button.is-success {
   background-color: #05330c;
   color: #ffffff;
   border-color: #05330c;
@@ -417,14 +406,23 @@
 }
 </style>
 
-          <div class="field">
-            <p class="control" style="display: flex;
-  justify-content: center;">
-              <button type="submit" name="action" class="button is-success">
-                {% if edit_mode %}Update{% else %}Publish{% endif %}
-              </button>
-            </p>
-          </div>
+
+<div class="field" style="display: flex; justify-content: center; align-items: center; gap: 12px;">
+
+  <button 
+    type="submit" 
+    formaction="{% if edit_mode %}{% url 'preview_narrative' post.id %}{% else %}{% url 'preview_narrative' %}{% endif %}" 
+    formmethod="post" 
+    class="button is-yellow">
+    {% if edit_mode %}Preview Edited Narrative{% else %}Preview{% endif %}
+  </button>
+
+  <button type="submit" name="action" class="button is-success">
+    {% if edit_mode %}Update{% else %}Publish Narrative{% endif %}
+  </button>
+
+</div>
+         
         </form>
 
       </div> <!-- end card-content -->
@@ -675,7 +673,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const words = content.length > 0 ? content.split(/\s+/).filter(w => w.length > 0) : [];
     const wordCount = words.length;
 
-    wordCountDisplay.textContent = `Word count: ${wordCount} / 250`;
+    wordCountDisplay.textContent = `Word count: ${wordCount} / 200`;
 
     if (wordCount < 250) {
       wordCountDisplay.style.color = "red";

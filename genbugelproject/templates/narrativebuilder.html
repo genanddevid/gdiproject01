@@ -705,38 +705,33 @@ if (totalLength > 0) {
 });
 
 
-
-
 document.addEventListener("DOMContentLoaded", function () {
   const contentField = document.getElementById("id_content");
-  const wordCountDisplay = document.getElementById("wordCount");
+  const currentWordCount = document.getElementById("currentWordCount");
 
   function updateWordCount() {
     const content = contentField.value.trim();
-    const words = content.length > 0 ? content.split(/\s+/).filter(w => w.length > 0) : [];
+    const words = content.length > 0
+      ? content.split(/\s+/).filter(w => w.length > 0)
+      : [];
+
     const wordCount = words.length;
-    const currentWordCount = document.getElementById("currentWordCount");
 
     currentWordCount.textContent = wordCount;
-
-    wordCountDisplay.textContent = `Goal: 200 words · ${wordCount}/200 words`;
 
     if (wordCount < 200) {
       currentWordCount.style.color = "red";
     } else {
-        currentWordCount.style.color = "green";
+      currentWordCount.style.color = "green";
     }
   }
-
-  
-
-
 
   contentField.addEventListener("input", updateWordCount);
 
   // Initialize on page load
   updateWordCount();
 });
+
 
 
 

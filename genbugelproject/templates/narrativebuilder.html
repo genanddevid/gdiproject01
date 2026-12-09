@@ -53,21 +53,36 @@
               {{ form.content }}
         
             </p>
-            
             <p id="wordCount" style="
-                display: inline-block;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                box-sizing: border-box;
                 font-size: 12px;
                 margin-top: 8px;
-                padding: 6px 12px;
-                color: #555;
+                padding: 8px 12px;
                 background: #f3f4f3;
                 border: 1px solid #e2e5e2;
                 border-radius: 20px;
-                text-align: center;
-                font-weight: 500;">
-                Goal: 200 words · 0/200 words
+                gap: 4px;">
+
+                <span style="font-weight: 900; color: #000000;">
+                    Goal: 200 words ·
+                </span>
+
+                <span id="currentWordCount" style="font-weight: 900; color: red;">
+                    0
+                </span>
+
+                <span style="font-weight: normal; color: #444444;">
+                    /200 words
+                </span>
             </p>
 
+            
+            
+        
             <!-- AI Writing Assistant -->
 <div style="text-align: center; margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
     {% comment %}
@@ -700,15 +715,22 @@ document.addEventListener("DOMContentLoaded", function () {
     const content = contentField.value.trim();
     const words = content.length > 0 ? content.split(/\s+/).filter(w => w.length > 0) : [];
     const wordCount = words.length;
+    const currentWordCount = document.getElementById("currentWordCount");
+
+    currentWordCount.textContent = wordCount;
 
     wordCountDisplay.textContent = `Goal: 200 words · ${wordCount}/200 words`;
 
-    if (wordCount < 250) {
-      wordCountDisplay.style.color = "red";
+    if (wordCount < 200) {
+      currentWordCount.style.color = "red";
     } else {
-      wordCountDisplay.style.color = "green";
+        currentWordCount.style.color = "green";
     }
   }
+
+  
+
+
 
   contentField.addEventListener("input", updateWordCount);
 

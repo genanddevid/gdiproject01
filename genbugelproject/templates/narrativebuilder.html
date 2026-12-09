@@ -97,8 +97,8 @@
                 border-radius: 50%;
                 background: #f3f4f3;"></span>
   </span>
-  <span id="wordCountText">Goal: 200 words <span style="font-size: 20px; font-weight: bold; vertical-align: middle;">·</span> 
-    0 / 200 words</span>
+  <span id="wordCountText">Word count: <!--200 words <span style="font-size: 20px; font-weight: bold; vertical-align: middle;">·</span> -->
+    0 / 200 minimum</span>
   
 </p>
 
@@ -115,9 +115,13 @@
     </button>
     {% endcomment %}
     <button type="button" id="reviewBtn" 
-        style="align-items:center; display: inline-flex; gap: 7px; background-color:#fff8f9; color: #1b1b1b; border: 1px solid #ecc6ce; border-radius: 999px; 
-        padding: 8px 16px; font-size: 13.5px; font-weight: 600; letter-spacing: -0.2px; cursor: pointer;">
-        📝 Review writing
+        style="align-items:center; display: inline-flex; background:none; color: #333; border: none; 
+        padding: 4px 0px; font-size: 13px; font-weight: 600; letter-spacing: -0.3px; cursor: pointer;
+        text-decoration: underline;
+        text-decoration-color: #aaa;
+        text-underline-offset: 3px;
+        ">
+        Review your writing
     </button>
 </div>
 
@@ -222,7 +226,7 @@
 @media (max-width: 768px) {
   .platform-grid {
     gap: 16px;
-    padding: 8px;
+    padding: 10px;
   }
 }
 
@@ -230,8 +234,13 @@
   .platform-grid {
     display: flex;
     justify-content: center; /* centers the whole row horizontally */
+    align-items: center;
     gap: 40px; /* space between each platform */
-    padding: 20px;
+    padding: 12px 20px;
+    background: #f7f8f7;
+    border: 1px solid #e2e5e2;
+    border-radius: 10px;
+    box-sizing: border-box;
   }
 
   .platform-grid a {
@@ -750,7 +759,7 @@ document.addEventListener("DOMContentLoaded", function () {
     wordRing.style.background = `conic-gradient(#555 ${degrees}deg, #d5d8d5 ${degrees}deg 360deg)`;
     
     
-    wordCountText.innerHTML = `Goal: 200 words <span style="font-size:20px; font-weight:bold; vertical-align:middle;">·</span> ${wordCount} / ${maxWords} words`;
+    wordCountText.innerHTML = `Word count: ${wordCount} / ${maxWords} minimum`;
 
     if (wordCount < maxWords) {
       wordCountDisplay.style.color = "#8a888";

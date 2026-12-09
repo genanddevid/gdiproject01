@@ -27,7 +27,7 @@ class NarrativeBuilderForm(forms.ModelForm):
         }), required=True)
 
     content = forms.CharField(widget=forms.Textarea(attrs={
-        'rows': '20',
+        'rows': '12',
         'style': (
             'font-size: 16px;' 
             'font-family: Georgia, Times, "Times New Roman", serif;'

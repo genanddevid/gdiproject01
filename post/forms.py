@@ -13,7 +13,7 @@ class NarrativeBuilderForm(forms.ModelForm):
             'font-family: Georgia, "Times New Roman", serif;'
             'font-weight: 400;'
             'line-height: 1.25;'
-            'letter-spacing: -0.4px;'
+            'letter-spacing: -0.8px;'
             'color: #1B1B1B;'
             'border: none;'
             'box-shadow: none;'

@@ -739,7 +739,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     wordRing.style.background = `conic-gradient(#555 ${degrees}deg, #d5d8d5 ${degrees}deg 360deg)`;
     
-    wordCountText.innerHTML = `Goal: 200 words <span style="font-size:20px; font-weight:bold;">·</span> ${wordCount} / ${maxWords} words`;
+    
+    wordCountText.innerHTML = `Goal: 200 words <span style="font-size:20px; font-weight:bold; vertical-align:middle;">·</span> ${wordCount} / ${maxWords} words`;
 
     if (wordCount < maxWords) {
       wordCountDisplay.style.color = "#8a888";

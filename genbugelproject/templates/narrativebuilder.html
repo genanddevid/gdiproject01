@@ -289,7 +289,7 @@
             </div>-->
              <!-- Links -->
 
-            <div class="field">
+            <div class="field" style="margin-bottom: 6px;">
             <p class="control" style="display: flex;
   justify-content: center;">
               {{ form.link1 }}
@@ -300,7 +300,7 @@
             <input type="file" name="tiktok_cover1" id="tiktok-cover-input-1" accept="image/*">
             <p id="tiktok-cover-name-1" style="font-size:12px; color:#888; margin-top:6px;">{% if post.tiktok_cover1 %}Cover attached ✓ (add a new one to replace it){% else %}Screenshot of the video (required){% endif %}</p>
           </div>
-          <div class="field">
+          <div class="field" style="margin-bottom: 6px;">
             <p class="control" style="display: flex;
   justify-content: center;">
               {{ form.link2 }}
@@ -347,22 +347,24 @@
 <style>
   .custom-file-upload {
     display: inline-block;
-    padding: 10px 18px;
+    padding: 5px 16px;
     cursor: pointer;
     border-radius: 70px;
-    background: rgb(15, 15, 15);  /* Bulma primary color */
+    background: rgb(15, 15, 15);
     color: white;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
+    line-height: 1.2;
   }
+
   .custom-file-upload:hover {
     background: rgb(15, 15, 15);
   }
+
   input[type="file"] {
-    display: none; /* hide the ugly default */
+    display: none;
   }
 </style>
-
 <div style="display: flex; justify-content: center; text-align: center; margin-bottom: 20px;">
   <!--<label class="label is-medium">Create your lead photo</label>-->
   </div>
@@ -465,7 +467,7 @@
     formaction="{% if edit_mode %}{% url 'preview_narrative' post.id %}{% else %}{% url 'preview_narrative' %}{% endif %}" 
     formmethod="post" 
     class="button is-yellow">
-    <i class="material-icons" style="font-size: 19px; margin-right: 6px;">visibility</i>
+    <i class="material-icons-outlined" style="font-size: 19px; margin-right: 6px;">visibility</i>
     {% if edit_mode %}Preview Edited Narrative{% else %}Preview{% endif %}
   </button>
 
@@ -733,7 +735,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const degrees = ratio * 360;
 
     wordRing.style.background = `conic-gradient(#555 ${degrees}deg, #d5d8d5 ${degrees}deg 360deg)`;
-    wordCountText.textContent = `Goal: 200 words · ${wordCount} / ${maxWords} words`;
+    wordCountText.textContent = `Goal: 200 words • ${wordCount} / ${maxWords} words`;
 
     if (wordCount < maxWords) {
       wordCountDisplay.style.color = "#8a888";

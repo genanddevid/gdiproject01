@@ -6,8 +6,22 @@ from post.models import Post, Tag, BannerAd
 class NarrativeBuilderForm(forms.ModelForm):
     
     caption = forms.CharField(widget=forms.Textarea(attrs={
-        'style': 'font-size: 25px; font-family: georgia; font-weight: 400; line-height: 1.25; letter-spacing: -0.4px; text-color: #1B1B1B;',
-        'class': 'input is-medium', 
+        'rows': '2',
+        'style': (
+            'font-size: 25px;'
+            'font-family: Georgia, "Times New Roman", serif;'
+            'font-weight: 400;'
+            'line-height: 1.25;'
+            'letter-spacing: -0.4px;'
+            'color: #1B1B1B;'
+            'border: none;'
+            'box-shadow: none;'
+            'background: transparent;'
+            'padding-left: 0;'
+            'padding-right: 0;'
+            'resize: none;'
+        ),
+        'class': 'textarea', 
         'placeholder': 'Write your headline...'
         }), required=True)
 

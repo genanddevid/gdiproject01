@@ -387,6 +387,24 @@
 
 
 <style>
+  .lead-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 90px;
+    padding: 15px 20px;
+    cursor: pointer;
+    border: 2px dashed #d6d6d2;
+    border-radius: 16px;
+    background: #fafaf8;
+    color: #111;
+    text-align: left;
+    box-sizing: border-box;
+    margin: 0 auto;
+
+  }
   .custom-file-upload {
     display: flex;
     align-items: center;
@@ -440,7 +458,9 @@
 
 
 
-  <svg viewBox="0 0 64 64" fill="none"
+<div class="lead-photo" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+
+<svg viewBox="0 0 64 64" fill="none"
        xmlns="http://www.w3.org/2000/svg">
 
     <path d="M53 24V48C53 51.3 50.3 54 47 54H12C8.7 54 6 51.3 6 48V15C6 11.7 8.7 9 12 9H35"
@@ -459,10 +479,7 @@
           stroke-linecap="round"/>
   </svg>
 
-  
 
-
-<div class="lead-photo" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
 
     <label for="pick-file" class="custom-file-upload">
         <div class="upload-text">
@@ -473,6 +490,11 @@
     <input type="file" id="pick-file" accept="image/*">
 
 </div>
+
+
+
+
+  
 
 
 

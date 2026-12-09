@@ -47,14 +47,25 @@
             margin-bottom: 10%;            
             white-space: pre-wrap;
             word-wrap: break-word;
-            ">Ensure your narrative is at least 200 words in length</div>
+            ">Ensure your narrative is at least 250 words in length</div>
      
             <p class="control">              
               {{ form.content }}
         
             </p>
-            <p id="wordCount" style="font-size: 12px; margin-top: 8px; color: #888; text-align: center;">
-                  Goal: 200 words . 0 / 200 words
+            
+            <p id="wordCount" style="
+                display: inline-block;
+                font-size: 12px;
+                margin-top: 8px;
+                padding: 6px 12px;
+                color: #555;
+                background: #f3f4f3;
+                border: 1px solid #e2e5e2;
+                border-radius: 20px;
+                text-align: center;
+                font-weight: 500;">
+                Goal: 200 words · 0/200 words
             </p>
 
             <!-- AI Writing Assistant -->
@@ -690,7 +701,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const words = content.length > 0 ? content.split(/\s+/).filter(w => w.length > 0) : [];
     const wordCount = words.length;
 
-    wordCountDisplay.textContent = `Word count: ${wordCount} / 200`;
+    wordCountDisplay.textContent = `Goal: 200 words · ${wordCount}/200 words`;
 
     if (wordCount < 250) {
       wordCountDisplay.style.color = "red";

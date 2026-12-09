@@ -393,32 +393,44 @@
   background-color: #ffffff;
   color: #03360a;
   font-weight: bold;
-  border-color: #ffffff;
-   border-radius: 9px;
-  
+  border: 1px solid #ffffff;
+  border-radius: 50px;
+  padding: 0 22px;
 }
+
 .button.is-success {
-  background-color: #05330c;
+  background: linear-gradient(135deg, #ff4b4b, #c90032, #8b001f);
   color: #ffffff;
-  border-color: #05330c;
-   border-radius: 9px;
-   font-weight: 900;
+  font-weight: 900;
+  border: none;
+  border-radius: 50px;
+  padding: 0 22px;
+}
+
+.button.is-yellow,
+.button.is-success {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
 }
 </style>
 
 
-<div class="field" style="display: flex; justify-content: center; align-items: center; gap: 12px;">
+<div class="field" style="display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;">
 
   <button 
     type="submit" 
     formaction="{% if edit_mode %}{% url 'preview_narrative' post.id %}{% else %}{% url 'preview_narrative' %}{% endif %}" 
     formmethod="post" 
     class="button is-yellow">
+    <i class="material-icons" style="font-size: 19px; margin-right: 6px;">visibility</i>
     {% if edit_mode %}Preview Edited Narrative{% else %}Preview{% endif %}
   </button>
 
   <button type="submit" name="action" class="button is-success">
     {% if edit_mode %}Update{% else %}Publish Narrative{% endif %}
+    <i class="material-icons" style="font-size: 19px; margin-left: 6px;">arrow_forward</i>
   </button>
 
 </div>

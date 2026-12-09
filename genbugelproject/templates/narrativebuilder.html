@@ -391,20 +391,20 @@
 <style>
 .button.is-yellow {
   background-color: #ffffff;
-  color: #e6d4d6;
+  color: #000801;
   font-weight: bold;
   border: 1px solid #cccccc;
   border-radius: 50px;
-  padding: 0 22px;
+  padding: 0 14px;
 }
 
 .button.is-success {
-  background: linear-gradient(135deg, #e73636, #c90032, #8b001f);
+  background: linear-gradient(135deg, #c90032, #c90032, #8b001f);
   color: #ffffff;
   font-weight: 900;
   border: none;
   border-radius: 50px;
-  padding: 0 22px;
+  padding: 0 14px;
 }
 
 .button.is-yellow,
@@ -412,12 +412,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+.button.is-yellow .material-icons,
+.button.is-success .material-icons {
+  font-size: 16px !important;
 }
 </style>
 
-
-<div class="field" style="display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;">
+<div class="field" style="display: flex; justify-content: flex-end; align-items: center; gap: 8px;">
 
   <button 
     type="submit" 

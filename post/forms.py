@@ -46,7 +46,7 @@ class NarrativeBuilderForm(forms.ModelForm):
         
     
     link1 = forms.URLField(widget=forms.TextInput(attrs={
-        'style': 'font-size: 13px; font-family: consolas; color: #000;',
+        'style': 'font-size: 13px; font-family: consolas;',
         'class': 'input is-medium',
         'placeholder': '🔗 Paste social link here (e.g., Instagram, TikTok, X...)'
         }), required=True)

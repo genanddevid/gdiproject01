@@ -410,23 +410,19 @@
     flex-direction: column;
     gap: 2px;
     width: 100%;
-    padding: 20px;
+    padding: 23px;
     border: 2px dashed #d6d6d2;
     border-radius: 15px;
     background: #fafaf8;
   }
 
   /* Put "+ Add lead photo" above "Edit image for lead photo" */
-  .lead-photo-container .field {
-    order: 1;
-  }
+  
 
-  .lead-photo-container > .custom-file-upload {
-    order: 2;
-  }
 
   /* First upload control */
   .lead-photo-container > .custom-file-upload {
+    order: 2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -470,15 +466,23 @@
     font-weight: 400;
     color: #010b14;
     letter-spacing: -0.2px;
+    margin-top: 15px;
+  }
+
+  .upload-title span {
     text-decoration: underline;
-    text-underline-offset: 3px;
-    margin-top: 10px;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
   }
 
   .upload-title svg {
     width: 14px;
     height: 14px;
     flex-shrink: 0;
+  }
+
+  .upload-title:hover {
+    color: #111827;
   }
 
   .upload-description {
@@ -495,6 +499,10 @@
     justify-content: center;
     text-align: center;
     margin-top: 0px;
+  }
+
+  .lead-photo-container .field:not(:last-child) {
+    margin-bottom: 0;
   }
 
   .lead-photo-container .field .control {
@@ -560,12 +568,21 @@
     
 
     <div class="upload-text">
+      <div class="upload-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          <path d="M14 6l4 4" />
+          <path d="M5 4v4" />
+          <path d="M3 6h4" />
+          <path d="M19 15v4" />
+          <path d="M17 17h4" />
+        </svg>
       <div class="upload-title">Edit image</div>
       <!--<div class="upload-description">
         Upload cover image (recommended)
       </div>-->
     </div>
-
+</div>
   </label>
 
   <input type="file" id="pick-file" accept="image/*">
@@ -632,7 +649,7 @@
 }
 
 .button.is-success {
-  background: linear-gradient(135deg, #c90032, #a00128, #990122);
+  background: linear-gradient(135deg, #d80036, #c90032, #c90032);
   color: #ffffff;
   font-weight: 900;
   border: none;

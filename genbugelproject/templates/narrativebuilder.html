@@ -438,7 +438,7 @@
     text-align: center;
     order: 2;
     margin-top: 0px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 
   }
 
@@ -471,8 +471,9 @@
     letter-spacing: -0.2px;
     margin-top: 20px;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 1px;
     text-decoration-thickness: 1.0px;
+    text-decoration-color: currentColor;
   }
 
   
@@ -632,7 +633,26 @@
 
 
 <!-- Step 3: Save edited version -->
-<button type="button" id="save-edit" style="margin-top: 15px; font-weight: 900; color:#39f; letter-spacing: -0.5px;  font-size: 14px; font-display:block;">Save Edited Image</button>
+ <button
+  type="button"
+  id="save-edit"
+  style="
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background-color: #39f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    cursor: pointer;
+  "
+>
+  Save Edited Image
+</button>
+<button type="button" id="cancel-edit" style="margin-top: 15px; margin-left: 24px; font-weight: 600; color: #888; letter-spacing: -0.5px; font-size: 14px; background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;">Cancel</button>
 </div>
 
 
@@ -1045,6 +1065,15 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+<
+document.addEventListener('DOMContentLoaded', function () {
+  const cancelBtn = document.getElementById('cancel-edit');
+  if (!cancelBtn) return;
+  cancelBtn.addEventListener('click', function () {
+    document.getElementById('crop-container').style.display = 'none';
+    document.getElementById('pick-file').value = '';
+  });
+});
 
 
 

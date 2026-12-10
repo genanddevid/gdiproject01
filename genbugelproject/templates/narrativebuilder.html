@@ -411,12 +411,13 @@
     border-radius: 0;
     background: #990122;
     color: #111;
-    text-align: left;
+    text-align: center;
+    margin: 0 auto;
   }
 
-  .lead-photo-container > .custom-file-upload svg {
-    width: 18px;
-    height: 18px;
+  .lead-photo-container > svg {
+    width: 24px;
+    height: 24px;
     flex-shrink: 0;
     color: #777773;
   }
@@ -441,15 +442,25 @@
   /* Second upload control */
   .lead-photo-container .field {
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
     text-align: center;
     margin-top: 10px;
   }
 
+  .lead-photo-container .field .control {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
   .lead-photo-container .field .custom-file-upload {
-    display: block;
+    display: flex;
+    justify-content: center;
     width: 50%;
     padding: 15px;
+    margin: 0 auto;
     cursor: pointer;
     align-items: center;
     border: none;

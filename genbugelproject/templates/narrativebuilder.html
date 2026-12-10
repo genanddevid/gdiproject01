@@ -639,7 +639,7 @@
   style="
     display: inline-block;
     margin-top: 13px;
-    padding: 8px 15px;
+    padding: 7px 14px;
     background-color: #39f;
     color: #fff;
     border: none;
@@ -652,7 +652,7 @@
 >
   Save Edited Image
 </button>
-<button type="button" id="cancel-edit" style="margin-top: 15px; margin-left: 24px; font-weight: 600; color: #888; letter-spacing: -0.5px; font-size: 14px; background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;">Cancel</button>
+<button type="button" id="cancel-edit" style="margin-top: 15px; margin-left: 24px; font-weight: 700; color: #666666; letter-spacing: -0.4px; font-size: 14px; background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;">Cancel</button>
 </div>
 
 
@@ -1280,7 +1280,16 @@ function getCookie(name) {
 </script>
 
 
-
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const cancelBtn = document.getElementById('cancel-edit');
+  if (!cancelBtn) return;
+  cancelBtn.addEventListener('click', function () {
+    document.getElementById('crop-container').style.display = 'none';
+    document.getElementById('pick-file').value = '';
+  });
+});
+</script>
 
   
 

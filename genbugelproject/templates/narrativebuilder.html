@@ -301,7 +301,7 @@
 </style>
 
 <div class="social-links-container">
-  <p style="align-self: flex-start; margin: 0; font-size: 12px; font-weight: 600; color: #000; letter-spacing: -0.8px; text-align: left;">
+  <p style="align-self: flex-start; margin: 0; font-size: 13px; font-weight: 700; color: #000; letter-spacing: -0.6px; text-align: left;">
   Embed Social Reference
 </p>
 <div class="platform-grid">
@@ -395,7 +395,7 @@
   .lead-photo-container {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 2px;
     width: 100%;
     padding: 30px;
     border: 2px dashed #d6d6d2;
@@ -450,10 +450,21 @@
   }
 
   .upload-title {
-    font-size: 18px;
-    font-weight:bold;
-    color: #0f4c81;
-    letter-spacing: -0.8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #010b14;
+    letter-spacing: -0.2px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .upload-title svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
   }
 
   .upload-description {
@@ -491,7 +502,7 @@
     background: transparent;
     color: #0a0a0a;
     font-size: 16px;
-    font-weight:600;
+    font-weight:800;
     text-align: center;
     letter-spacing: -0.3px;
   }

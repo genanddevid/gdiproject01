@@ -458,6 +458,19 @@
     gap: 5px;
   }
 
+  .edit-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.edit-row svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #374151;
+}
+
   .upload-title {
     display: inline-flex;
     align-items: center;
@@ -466,15 +479,13 @@
     font-weight: 400;
     color: #010b14;
     letter-spacing: -0.2px;
-    margin-top: 15px;
-  }
-
-  .upload-title span {
     text-decoration: underline;
     text-underline-offset: 4px;
     text-decoration-thickness: 1.5px;
+    margin-top: 15px;
   }
 
+  
   .upload-title svg {
     width: 14px;
     height: 14px;
@@ -564,11 +575,8 @@
 
   <!-- First upload control -->
   <label for="pick-file" class="custom-file-upload">
-
-    
-
     <div class="upload-text">
-      <div class="upload-title">
+      <div class="edit-row">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
           <path d="M14 6l4 4" />

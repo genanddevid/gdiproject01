@@ -399,6 +399,7 @@
   /* First upload control */
   .lead-photo-container > .custom-file-upload {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 15px;
@@ -495,10 +496,10 @@
     </svg>
 
     <div class="upload-text">
-      <div class="upload-title">+ Add lead photo</div>
-      <div class="upload-description">
+      <div class="upload-title">Edit image for lead photo</div>
+      <!--<div class="upload-description">
         Upload cover image (recommended)
-      </div>
+      </div>-->
     </div>
 
   </label>
@@ -512,7 +513,7 @@
 
       <label for="{{ form.picture.id_for_label }}"
              class="custom-file-upload">
-        Select Lead Photo
+        + Add lead photo
       </label>
 
       <input type="file"

@@ -387,12 +387,20 @@
 
 
 <style>
+  /* Put "+ Add lead photo" above "Edit image for lead photo" */
+  .lead-photo-container .field {
+    order: 1;
+  }
+
+  .lead-photo-container > .custom-file-upload {
+    order: 2;
+  }
   /* Shared outer container */
   .lead-photo-container {
     width: 100%;
-    padding: 20px;
+    padding: 30px;
     border: 2px dashed #d6d6d2;
-    border-radius: 25px;
+    border-radius: 15px;
     background: #fafaf8;
   }
 
@@ -408,7 +416,7 @@
     cursor: pointer;
     border: none;
     border-radius: 0;
-    background: red;
+    background: transparent;
     color: #111;
     text-align: center;
 
@@ -468,7 +476,7 @@
     margin: 0 auto;
     cursor: pointer;
     border: none;
-    background: #39f;
+    background: transparent;
     color: #111;
     font-size: 15px;
     font-weight: 600;
@@ -514,7 +522,7 @@
     
 
     <div class="upload-text">
-      <div class="upload-title">Edit image for lead photo</div>
+      <div class="upload-title">Edit image</div>
       <!--<div class="upload-description">
         Upload cover image (recommended)
       </div>-->

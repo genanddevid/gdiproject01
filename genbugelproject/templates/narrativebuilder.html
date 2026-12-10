@@ -408,9 +408,10 @@
     cursor: pointer;
     border: none;
     border-radius: 0;
-    background: transparent;
+    background: red;
     color: #111;
     text-align: center;
+
   }
 
   
@@ -430,9 +431,10 @@
   }
 
   .upload-title {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 500;
     color: #111;
+    letter-spacing: -0.4px;
   }
 
   .upload-description {
@@ -456,19 +458,20 @@
     width: 100%;
   }
 
+  /* Second upload control: centered, clickable text only, no background */
   .lead-photo-container .field .custom-file-upload {
     display: flex;
+    align-items: center;
     justify-content: center;
-    width: 50%;
-    padding: 15px;
+    width: fit-content;
+    padding: 0;
     margin: 0 auto;
     cursor: pointer;
-    align-items: center;
     border: none;
     background: #39f;
     color: #111;
     font-size: 15px;
-    font-weight: 400;
+    font-weight: 600;
     text-align: center;
   }
 

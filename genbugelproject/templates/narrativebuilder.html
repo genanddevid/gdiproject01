@@ -607,7 +607,10 @@ textarea::placeholder {
   <div class="field">
     <p class="control has-icons-left">
 
-      
+      <label for="{{ form.picture.id_for_label }}"
+             class="custom-file-upload">
+        + Select lead photo
+      </label>
 
       <input type="file"
              name="{{ form.picture.name }}"

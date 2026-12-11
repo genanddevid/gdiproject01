@@ -431,24 +431,69 @@ textarea::placeholder {
 
   /* First upload control */
   .lead-photo-container > .custom-file-upload {
-    order: 2;
+    order: 3;
     display: flex;
     align-items: center;
     justify-content: center;
     width: fit-content;
     min-height: 0;
     padding: 0;
-    margin: 0 auto;
+    margin: 0 auto 15px;
     cursor: pointer;
     border: none;
     border-radius: 0;
     background: transparent;
     color: #111;
     text-align: center;
-    order: 2;
     margin-top: 0px;
     margin-bottom: 15px;
 
+  }
+
+  .lead-photo-card {
+    order: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 14px auto 4px;
+    padding: 8px 14px 8px 8px;
+    background: #ffffff;
+    border: 1px solid #e4e4e0;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    text-align: left;
+  }
+
+  .lead-photo-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background: #f2f2ef;
+  }
+
+  .lead-photo-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .lead-photo-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lead-photo-size {
+    font-size: 12px;
+    color: #777773;
   }
 
   
@@ -1295,6 +1340,51 @@ document.addEventListener('DOMContentLoaded', function () {
   cancelBtn.addEventListener('click', function () {
     document.getElementById('crop-container').style.display = 'none';
     document.getElementById('pick-file').value = '';
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const leadPhotoInput = document.getElementById("{{ form.picture.id_for_label }}");
+  const photoCard = document.getElementById("lead-photo-card");
+  const photoThumb = document.getElementById("lead-photo-thumb");
+  const photoName = document.getElementById("lead-photo-name");
+  const photoSize = document.getElementById("lead-photo-size");
+
+  if (!leadPhotoInput || !photoCard || !photoThumb || !photoName || !photoSize) return;
+
+  let currentObjectUrl = null;
+
+  function formatFileSize(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    const kb = bytes / 1024;
+    if (kb < 1024) return kb.toFixed(1) + " KB";
+    const mb = kb / 1024;
+    return mb.toFixed(1) + " MB";
+  }
+
+  leadPhotoInput.addEventListener("change", function (event) {
+    const file = event.target.files && event.target.files[0];
+
+    if (currentObjectUrl) {
+      URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = null;
+    }
+
+    if (!file) {
+      photoCard.style.display = "none";
+      photoThumb.removeAttribute("src");
+      photoName.textContent = "";
+      photoSize.textContent = "";
+      return;
+    }
+
+    currentObjectUrl = URL.createObjectURL(file);
+    photoThumb.src = currentObjectUrl;
+    photoName.textContent = file.name;
+    photoSize.textContent = formatFileSize(file.size);
+    photoCard.style.display = "flex";
   });
 });
 </script>

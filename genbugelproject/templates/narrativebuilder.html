@@ -311,7 +311,11 @@
 }
 
 input::placeholder {
-    color: #520707 !important;
+    color: #6e6e6e !important;
+    opacity: 1;
+}
+textarea::placeholder {
+    color: #6e6e6e !important;
     opacity: 1;
 }
 
@@ -613,6 +617,11 @@ input::placeholder {
              id="{{ form.picture.id_for_label }}"
              accept="image/*">
 
+      <span id="lead-photo-status"
+      style="display:none; color:#16803c; font-size:12px; margin-left:8px;">
+  ✓ Lead photo selected
+</span>
+
       <!--{{ form.picture }}-->
 
       <span class="icon is-small is-left">
@@ -623,7 +632,20 @@ input::placeholder {
   </div>
 
 </div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const photoInput = document.getElementById("{{ form.picture.id_for_label }}");
+    const photoStatus = document.getElementById("lead-photo-status");
 
+    photoInput.addEventListener("change", function() {
+        if (photoInput.files && photoInput.files.length > 0) {
+            photoStatus.style.display = "inline";
+        } else {
+            photoStatus.style.display = "none";
+        }
+    });
+});
+</script>
 
 
 

@@ -554,64 +554,32 @@ textarea::placeholder {
 </style>
 
 
-
 <div class="lead-photo-container">
 
   <svg viewBox="0 0 64 64" fill="none"
-       xmlns="http://www.w3.org/2000/svg">
+         xmlns="http://www.w3.org/2000/svg">
 
-    <path d="M53 24V48C53 51.3 50.3 54 47 54H12C8.7 54 6 51.3 6 48V15C6 11.7 8.7 9 12 9H35"
-          stroke="currentColor" stroke-width="3.5"
-          stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M53 24V48C53 51.3 50.3 54 47 54H12C8.7 54 6 51.3 6 48V15C6 11.7 8.7 9 12 9H35"
+            stroke="currentColor" stroke-width="3.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
 
-    <circle cx="19" cy="22" r="4"
-            stroke="currentColor" stroke-width="3.5"/>
+      <circle cx="19" cy="22" r="4"
+              stroke="currentColor" stroke-width="3.5"/>
 
-    <path d="M8 47L26 30L36 39L44 31L53 40"
-          stroke="currentColor" stroke-width="3.5"
-          stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 47L26 30L36 39L44 31L53 40"
+            stroke="currentColor" stroke-width="3.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
 
-    <path d="M53 2V22M43 12H63"
-          stroke="currentColor" stroke-width="3.5"
-          stroke-linecap="round"/>
+      <path d="M53 2V22M43 12H63"
+            stroke="currentColor" stroke-width="3.5"
+            stroke-linecap="round"/>
 
-  </svg>
+    </svg>
 
-  <!-- Select lead photo -->
-  <div class="field">
-    <p class="control has-icons-left">
-
-      <label for="{{ form.picture.id_for_label }}"
-             class="custom-file-upload">
-        + Select lead photo
-      </label>
-
-      <input type="file"
-             name="{{ form.picture.name }}"
-             id="{{ form.picture.id_for_label }}"
-             accept="image/*">
-
-      <!--{{ form.picture }}-->
-
-      <span class="icon is-small is-left">
-        <i class="fas fa-lock"></i>
-      </span>
-
-    </p>
-  </div>
-
-  <!-- Selected photo preview -->
-  <div id="lead-photo-preview" style="display:none;">
-    <img id="lead-photo-thumbnail" src="" alt="Selected lead photo">
-
-    <div>
-      <div id="lead-photo-filename"></div>
-      <div id="lead-photo-filesize"></div>
-    </div>
-  </div>
-
-  <!-- Original Edit image control -->
+  <!-- First upload control -->
   <label for="pick-file" class="custom-file-upload">
+
+    
 
     <div class="upload-text">
       <div class="upload-title">
@@ -624,153 +592,41 @@ textarea::placeholder {
           <path d="M17 17h4" />
         </svg>
         <span>Edit image</span>
-      </div>
+     
+      <!--<div class="upload-description">
+        Upload cover image (recommended)
+      </div>-->
     </div>
-
+</div>
   </label>
 
   <input type="file" id="pick-file" accept="image/*">
 
+
+  <!-- Second upload control -->
+  <div class="field">
+    <p class="control has-icons-left">
+
+      
+
+      <input type="file"
+             name="{{ form.picture.name }}"
+             id="{{ form.picture.id_for_label }}"
+             accept="image/*">
+
+      
+
+      <!--{{ form.picture }}-->
+
+      <span class="icon is-small is-left">
+        <i class="fas fa-lock"></i>
+      </span>
+
+    </p>
+  </div>
+
 </div>
 
-
-<style>
-.lead-photo-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 35px 20px;
-    border: 2px dashed #d0d0d0;
-    border-radius: 35px;
-    background: #fafafa;
-}
-
-.lead-photo-container > svg {
-    width: 64px;
-    height: 64px;
-    color: #777;
-}
-
-.lead-photo-heading {
-    font-size: 30px;
-    font-weight: 700;
-    color: #171717;
-    cursor: pointer;
-}
-
-.lead-photo-file {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    width: 100%;
-    max-width: 660px;
-    box-sizing: border-box;
-    padding: 16px 22px;
-    border: 2px solid #e3e5e9;
-    border-radius: 20px;
-    background: #fff;
-}
-
-.lead-photo-file img {
-    width: 120px;
-    height: 116px;
-    object-fit: cover;
-    border-radius: 15px;
-}
-
-.lead-photo-details {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    font-family: Arial, sans-serif;
-    font-size: 24px;
-    color: #171717;
-}
-
-#lead-photo-filesize {
-    margin-top: 8px;
-    color: #7b8490;
-    font-size: 19px;
-}
-
-.lead-photo-edit {
-    font-size: 25px;
-    color: #171717;
-    text-decoration: underline;
-    text-underline-offset: 7px;
-    cursor: pointer;
-}
-
-.lead-photo-edit span {
-    margin-right: 12px;
-}
-
-.lead-photo-container input[type="file"] {
-    display: none;
-}
-
-@media (max-width: 768px) {
-    .lead-photo-heading {
-        font-size: 22px;
-    }
-
-    .lead-photo-file {
-        gap: 12px;
-        padding: 12px;
-    }
-
-    .lead-photo-file img {
-        width: 75px;
-        height: 75px;
-    }
-
-    .lead-photo-details {
-        font-size: 16px;
-    }
-
-    #lead-photo-filesize {
-        font-size: 14px;
-    }
-
-    .lead-photo-edit {
-        font-size: 19px;
-    }
-}
-
-</style>
-
-<script>
-
-
-document.addEventListener("DOMContentLoaded", function() {
-    const photoInput = document.getElementById("{{ form.picture.id_for_label }}");
-    const preview = document.getElementById("lead-photo-preview");
-    const thumbnail = document.getElementById("lead-photo-thumbnail");
-    const filename = document.getElementById("lead-photo-filename");
-    const filesize = document.getElementById("lead-photo-filesize");
-
-    photoInput.addEventListener("change", function() {
-        const file = photoInput.files[0];
-
-        if (!file) {
-            preview.style.display = "none";
-            return;
-        }
-
-        thumbnail.src = URL.createObjectURL(file);
-        filename.textContent = file.name;
-
-        const size = file.size / (1024 * 1024);
-        filesize.textContent = size.toFixed(2) + " MB";
-
-        preview.style.display = "flex";
-    });
-});
-
-</script>
 
 
 

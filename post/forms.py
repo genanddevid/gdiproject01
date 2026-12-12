@@ -54,7 +54,7 @@ class NarrativeBuilderForm(forms.ModelForm):
     link2 = forms.URLField(widget=forms.TextInput(attrs={
         'style': 'font-size: 13px; font-family: consolas;',
         'class': 'input is-medium',
-        'placeholder': '+ Add another photo/video link (optional)'
+        'placeholder': '+ Add a second photo/video link (optional)'
         }), required=False)        
 
     picture = forms.ImageField(required=True)

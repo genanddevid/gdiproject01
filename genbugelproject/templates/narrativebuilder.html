@@ -114,15 +114,14 @@
         ✨ Improve my writing
     </button>
     {% endcomment %}
-    <button type="button" id="reviewBtn" 
-        style="align-items:center; display: inline-flex; background:none; color: #333; border: none; 
-        padding: 4px 0px; font-size: 13px; font-weight: 600; letter-spacing: -0.3px; cursor: pointer;
-        text-decoration: underline;
-        text-decoration-color: #aaa;
-        text-underline-offset: 1px;
-        ">
-        Review your writing
-    </button>
+    <button type="button" id="reviewBtn"
+        style="align-items: center; display: inline-flex; gap: 4px; background: none; color: #333; border: none;
+        padding: 4px 0px; font-size: 13px; font-weight: 600; letter-spacing: -0.3px; cursor: pointer;">
+  <span style="text-decoration: underline; text-decoration-color: #aaa; text-underline-offset: 1px;">
+    Review your writing
+  </span>
+  <span aria-hidden="true" style="text-decoration: none; color: #666;">&rsaquo;</span>
+</button>
 </div>
 
 <div id="reviewPanel" style="display: none; margin-top: 20px;">
@@ -323,7 +322,7 @@ textarea::placeholder {
 </style>
 
 <div class="social-links-container">
-  <p style="align-self: flex-start; margin: 0 0 8px;; font-size: 16px; font-weight: 800; color: #0a0a0a; letter-spacing: -0.3px; text-align: left;">
+  <p style="align-self: flex-start; margin: 0 0 8px;; font-size: 16px; font-weight: 800; color: #161616; letter-spacing: -0.3px; text-align: left;">
   Embed photo or video reference
 </p>
 <div class="platform-grid">
@@ -595,7 +594,7 @@ textarea::placeholder {
   }
 
   .cropper-modal {
-    background-color: #1a1a1a !important;
+    background-color: #202020 !important;
     opacity: 1 !important;
   }
 </style>
@@ -707,7 +706,7 @@ textarea::placeholder {
 >
   Save Edited Image
 </button>
-<button type="button" id="cancel-edit" style="margin-top: 15px; margin-left: 24px; font-weight: 700; background-color: rgb(155, 174, 194); color: #1a1a1a; letter-spacing: -0.4px; font-size: 14px; border: 1px solid rgb(134, 155, 179); cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;">Cancel</button>
+<button type="button" id="cancel-edit" style="margin-top: 13px; margin-left: 24px; padding: 7px 14px; font-weight: 700; background-color: rgb(204, 204, 204); color: #1a1a1a; letter-spacing: -0.4px; font-size: 14px; border: 1px solid rgb(196, 196, 196);  cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;">Cancel</button>
 </div>
 
 

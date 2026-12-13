@@ -1724,11 +1724,20 @@ def wordreference_lookup(request):
                 elif audio_path.startswith('http'):
                     audio = audio_path
 
+        
         return JsonResponse({
             'definition': definition,
             'partOfSpeech': part_of_speech,
             'pronunciation': pronunciation,
-            'audio': audio
+            'audio': audio,
+            'http_status': response.status_code,
+            'page_title': soup.title.get_text(strip=True) if soup.title else '',
+            'response_length': len(response.text),
+            'definition_selector_found': bool(soup.select_one('span.rh_def')),
+            'pronunciation_selector_found': bool(
+                soup.select_one('#pronunciation_widget .pronWR')
+                or soup.select_one('#pronunciation_widget .pronRH')
+            )
         })
 
     except Exception as e:

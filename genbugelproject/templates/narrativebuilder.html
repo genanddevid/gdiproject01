@@ -360,8 +360,8 @@ textarea::placeholder {
               {{ form.link1 }}
             </p>
           </div>
-          <div id="tiktok-cover-wrap-1" style="display:none; text-align:center; margin: 4px 0 14px;">
-            <label for="tiktok-cover-input-1" class="custom-file-upload">Add TikTok cover photo</label>
+          <div id="tiktok-cover-wrap-1" style="display:none; text-align:center; margin: 4px 0 14px; background-color: #3273dc;">
+            <label for="tiktok-cover-input-1" class="custom-file-upload">+ Add TikTok cover photo</label>
             <input type="file" name="tiktok_cover1" id="tiktok-cover-input-1" accept="image/*">
             <p id="tiktok-cover-name-1" style="font-size:12px; color:#888; margin-top:6px;">{% if post.tiktok_cover1 %}Cover attached ✓ (add a new one to replace it){% else %}Upload a screenshot of the video (required){% endif %}</p>
           </div>
@@ -372,7 +372,7 @@ textarea::placeholder {
             </p>
           </div>
           <div id="tiktok-cover-wrap-2" style="display:none; text-align:center; margin: 4px 0 14px;">
-            <label for="tiktok-cover-input-2" class="custom-file-upload">Add TikTok cover photo</label>
+            <label for="tiktok-cover-input-2" class="custom-file-upload">+ Add TikTok cover photo</label>
             <input type="file" name="tiktok_cover2" id="tiktok-cover-input-2" accept="image/*">
             <p id="tiktok-cover-name-2" style="font-size:12px; color:#888; margin-top:6px;">{% if post.tiktok_cover2 %}Cover attached ✓ (add a new one to replace it){% else %}Upload a screenshot of the video (required){% endif %}</p>
           </div>
@@ -1420,8 +1420,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const words = content && content.value.trim()
       ? content.value.trim().split(/\s+/).length : 0;
-    if (words < 250)
-      problems.push(`Content must be at least 250 words (currently ${words})`);
+    if (words < 200)
+      problems.push(`Content must be at least 200 words (currently ${words})`);
 
     if (!link1 || !link1.value.trim())
       problems.push('Add at least one embed link');

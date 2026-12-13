@@ -1632,11 +1632,13 @@ def wordreference_lookup(request):
         response = requests.get(url, headers=headers, timeout=10)
 
         if response.status_code != 200:
-            return JsonResponse({
-                'definition': None,
-                'pronunciation': '',
-                'audio': ''
-            })
+        return JsonResponse({
+            'definition': None,
+            'pronunciation': '',
+            'audio': '',
+            'http_status': response.status_code,
+            'final_url': response.url
+        })
 
         soup = BeautifulSoup(response.text, 'html.parser')
 

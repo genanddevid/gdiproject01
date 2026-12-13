@@ -281,7 +281,15 @@ color:#222222; font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', s
         <form method="post" action="{% url 'finalize_new_post' %}">
     {% endif %}
         {% csrf_token %}
-        <button type="submit" class="button is-success">Publish</button>
+        <button type="submit" class="button is-success" style="
+        background: linear-gradient(135deg, #c90133, #be0130, #af002c);
+        color: #ffffff;
+        font-weight: 900;
+        border: none;
+        border-radius: 50px;
+        padding: 0 14px;"
+        >Publish <i class="material-icons" style="font-size: 19px; margin-left: 6px;">arrow_forward</i>
+      </button>
     </form>
 </div>
 

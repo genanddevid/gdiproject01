@@ -1638,7 +1638,6 @@ def wordreference_lookup(request):
                 'http_status': response.status_code,
                 'final_url': response.url
             })
-
         
 
         soup = BeautifulSoup(response.text, 'html.parser')

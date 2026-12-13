@@ -1610,6 +1610,7 @@ def vocabulary_lookup(request):
         })
 
 
+
 def wordreference_lookup(request):
     word = request.GET.get('word', '').strip()
 
@@ -1617,31 +1618,32 @@ def wordreference_lookup(request):
         return JsonResponse({'definition': None})
 
     try:
-        encoded_word = requests.utils.quote(word, safe='')
-        url = f"https://www.wordreference.com/definition/{encoded_word}"
+        url = f"https://www.wordreference.com/definition/{word}"
 
         headers = {
             "User-Agent": (
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                 "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/137.0.0.0 Safari/537.36"
+                "Chrome/120.0.0.0 Safari/537.36"
             ),
-            "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+            "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"
         }
 
-        response = requests.get(url, headers=headers, timeout=15)
+        response = requests.get(url, headers=headers, timeout=10)
 
         if response.status_code != 200:
             return JsonResponse({
                 'definition': None,
-                'error': f'WordReference returned HTTP {response.status_code}'
+                'pronunciation': '',
+                'audio': ''
             })
 
         soup = BeautifulSoup(response.text, 'html.parser')
 
         # Definition
-        definition_tag = soup.select_one('span.rh_def')
         definition = None
+        definition_tag = soup.select_one('span.rh_def')
+        pos_tag = soup.select_one('span.rh_empos')
 
         if definition_tag:
             definition_copy = BeautifulSoup(
@@ -1657,7 +1659,6 @@ def wordreference_lookup(request):
                 definition = definition[0].lower() + definition[1:]
 
         # Part of speech
-        pos_tag = soup.select_one('span.rh_empos')
         part_of_speech = None
 
         if pos_tag:
@@ -1680,43 +1681,62 @@ def wordreference_lookup(request):
                 raw_pos.lower(), raw_pos
             )
 
-        # Pronunciation (IPA)
+        # Pronunciation
+        pronunciation = ''
+
         pronunciation_tag = soup.select_one(
-            '#pronunciation_widget .pronWR, '
-            '#pronunciation_widget .pronRH'
+            '#pronunciation_widget .pronWR'
         )
 
-        pronunciation = (
-            pronunciation_tag.get_text(" ", strip=True)
-            if pronunciation_tag else None
-        )
+        if not pronunciation_tag:
+            pronunciation_tag = soup.select_one(
+                '#pronunciation_widget .pronRH'
+            )
 
-        # Pronunciation audio
-        audio = None
+        if pronunciation_tag:
+            pronunciation = pronunciation_tag.get_text(
+                " ", strip=True
+            )
+
+        # Audio
+        audio = ''
 
         audio_match = re.search(
-            r'(/audio/en/(?:uk|us)/[^"\'\s<>]+?\.mp3)',
+            r'(?:var\s+)?(?:window\.)?audioFiles\s*=\s*(\[[\s\S]*?\])',
             response.text
         )
 
         if audio_match:
-            audio = (
-                "https://www.wordreference.com"
-                + audio_match.group(1)
+            audio_files = re.findall(
+                r"""['"]([^'"]+\.mp3(?:\?[^'"]*)?)['"]""",
+                audio_match.group(1)
             )
+
+            if audio_files:
+                audio_path = audio_files[0]
+
+                if audio_path.startswith('//'):
+                    audio = 'https:' + audio_path
+                elif audio_path.startswith('/'):
+                    audio = 'https://www.wordreference.com' + audio_path
+                elif audio_path.startswith('http'):
+                    audio = audio_path
 
         return JsonResponse({
             'definition': definition,
             'partOfSpeech': part_of_speech,
             'pronunciation': pronunciation,
-            'audio': audio,
+            'audio': audio
         })
 
     except Exception as e:
         return JsonResponse({
             'definition': None,
+            'pronunciation': '',
+            'audio': '',
             'error': str(e)
         })
+
 
 
 import requests

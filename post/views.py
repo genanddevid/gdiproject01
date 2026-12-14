@@ -1787,7 +1787,11 @@ def cambridge_lookup(request):
 
         if response.status_code != 200:
             return JsonResponse({
-                "pronunciation": "",
+                "http_status": response.status_code,
+                "final_url": response.url,
+                "content_type": response.headers.get("Content-Type", ""),
+                "response_length": len(response.text),
+                "html_preview": response.text[:1000],
                 "source": "Cambridge"
             })
 

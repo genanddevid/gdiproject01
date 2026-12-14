@@ -1611,7 +1611,154 @@ def vocabulary_lookup(request):
 
 
 
+def wordreference_lookup(request):
+    word = request.GET.get('word', '').strip()
 
+    if not word:
+        return JsonResponse({'definition': None})
+
+    try:
+        url = "https://www.wordreference.com/dictionary/definition"
+
+        headers = {
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/120.0.0.0 Safari/537.36"
+            ),
+            "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"
+        }
+
+        response = requests.get(
+            url,
+            params={'w': word},
+            headers=headers,
+            timeout=10
+        )
+        return JsonResponse({
+            'http_status': response.status_code,
+            'final_url': response.url,
+            'content_type': response.headers.get('Content-Type', ''),
+            'response_length': len(response.text),
+            'html_preview': response.text[:4000]
+        })
+        if response.status_code != 200:
+            return JsonResponse({
+                'definition': None,
+                'pronunciation': '',
+                'audio': '',
+                'http_status': response.status_code,
+                'final_url': response.url
+            })
+        
+
+        soup = BeautifulSoup(response.text, 'html.parser')
+
+        # Definition
+        definition = None
+        definition_tag = soup.select_one('span.rh_def')
+        pos_tag = soup.select_one('span.rh_empos')
+
+        if definition_tag:
+            definition_copy = BeautifulSoup(
+                str(definition_tag), 'html.parser'
+            )
+
+            for tag in definition_copy.select('.rh_ex, .rh_lab'):
+                tag.decompose()
+
+            definition = definition_copy.get_text(" ", strip=True)
+
+            if definition:
+                definition = definition[0].lower() + definition[1:]
+
+        # Part of speech
+        part_of_speech = None
+
+        if pos_tag:
+            raw_pos = pos_tag.get_text(" ", strip=True)
+
+            pos_expansions = {
+                'n.': 'noun',
+                'v.': 'verb',
+                'adj.': 'adjective',
+                'adv.': 'adverb',
+                'prep.': 'preposition',
+                'conj.': 'conjunction',
+                'pron.': 'pronoun',
+                'interj.': 'interjection',
+                'vtr.': 'verb',
+                'vi.': 'verb',
+            }
+
+            part_of_speech = pos_expansions.get(
+                raw_pos.lower(), raw_pos
+            )
+
+        # Pronunciation
+        pronunciation = ''
+
+        pronunciation_tag = soup.select_one(
+            '#pronunciation_widget .pronWR'
+        )
+
+        if not pronunciation_tag:
+            pronunciation_tag = soup.select_one(
+                '#pronunciation_widget .pronRH'
+            )
+
+        if pronunciation_tag:
+            pronunciation = pronunciation_tag.get_text(
+                " ", strip=True
+            )
+
+        # Audio
+        audio = ''
+
+        audio_match = re.search(
+            r'(?:var\s+)?(?:window\.)?audioFiles\s*=\s*(\[[\s\S]*?\])',
+            response.text
+        )
+
+        if audio_match:
+            audio_files = re.findall(
+                r"""['"]([^'"]+\.mp3(?:\?[^'"]*)?)['"]""",
+                audio_match.group(1)
+            )
+
+            if audio_files:
+                audio_path = audio_files[0]
+
+                if audio_path.startswith('//'):
+                    audio = 'https:' + audio_path
+                elif audio_path.startswith('/'):
+                    audio = 'https://www.wordreference.com' + audio_path
+                elif audio_path.startswith('http'):
+                    audio = audio_path
+
+        
+        return JsonResponse({
+            'definition': definition,
+            'partOfSpeech': part_of_speech,
+            'pronunciation': pronunciation,
+            'audio': audio,
+            'http_status': response.status_code,
+            'page_title': soup.title.get_text(strip=True) if soup.title else '',
+            'response_length': len(response.text),
+            'definition_selector_found': bool(soup.select_one('span.rh_def')),
+            'pronunciation_selector_found': bool(
+                soup.select_one('#pronunciation_widget .pronWR')
+                or soup.select_one('#pronunciation_widget .pronRH')
+            )
+        })
+
+    except Exception as e:
+        return JsonResponse({
+            'definition': None,
+            'pronunciation': '',
+            'audio': '',
+            'error': str(e)
+        })
 
 
 

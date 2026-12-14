@@ -1719,13 +1719,11 @@ function renderSearchResults(data) {
       fetchWithTimeout(`/vocabulary-lookup/?word=${encodeURIComponent(word)}`, {}, 8000)
         .then(r => r.json()).catch(() => null),
 
-      fetchWithTimeout(`/wordreference-lookup/?word=${encodeURIComponent(word)}`, {}, 8000)
-        .then(r => r.json()).catch(() => null),
-
+      
       fetchWithTimeout(`/cambridge-lookup/?word=${encodeURIComponent(word)}`, {}, 8000)
         .then(r => r.json()).catch(() => null)
 
-    ]).then(([translationData, mwData, vocabData, wrData, cambridgeData]) => {
+    ]).then(([translationData, mwData, vocabData, cambridgeData]) => {
 
 
 
@@ -1778,18 +1776,7 @@ function renderSearchResults(data) {
         if (vocabData.audio) vocabAudio = vocabData.audio;
       }
 
-      let wrDefinition = null;
-      let wrPartOfSpeech = null;
-      let wrPronunciation = 'Pronunciation unavailable';
-      let wrAudio = '';
-
-      if (wrData) {
-        if (wrData.definition) wrDefinition = wrData.definition;
-        if (wrData.partOfSpeech) wrPartOfSpeech = wrData.partOfSpeech;
-        if (wrData.pronunciation) wrPronunciation = wrData.pronunciation;
-        if (wrData.audio) wrAudio = wrData.audio;
-      }
-
+      
       let cambridgePronunciation = 'Pronunciation unavailable';
       cambridgeAudio = '';
       let cambridgeDefinition = 'Definition unavailable';
@@ -1803,7 +1790,7 @@ function renderSearchResults(data) {
 
       const mwAvailable = mwDefinition !== '—';
       const vocabAvailable = !!vocabDefinition && vocabDefinition !== 'Definition unavailable';
-      const wrAvailable = !!wrDefinition && wrDefinition !== 'Definition unavailable';
+      
       const cambridgeDefAvailable = !!cambridgeDefinition && cambridgeDefinition !== 'Definition unavailable';
 
       const mwPronunciationAvailable = mwPronunciation !== 'Pronunciation unavailable';
@@ -1812,16 +1799,16 @@ function renderSearchResults(data) {
 
       // isEntity: previously decided by dictionaryapi.dev's success/failure.
       // Now decided by whether ANY remaining source found a real definition.
-      const isEntity = !(mwAvailable || vocabAvailable || wrAvailable || cambridgeDefAvailable);
+      const isEntity = !(mwAvailable || vocabAvailable || cambridgeDefAvailable);
 
       const mwLink = `https://www.merriam-webster.com/dictionary/${word}`;
       const vocabLink = `https://www.vocabulary.com/dictionary/${word}`;
-      const wrLink = `https://www.wordreference.com/definition/${word}`;
+     
       const cambridgeLink = `https://dictionary.cambridge.org/dictionary/english/${word}`;
 
       const mwFullText = (mwPartOfSpeech ? `<em style="color:#ccc;font-size:12px;">${mwPartOfSpeech}</em> — ` : '') + (mwDefinition || '');
       const vocabFullText = (vocabPartOfSpeech ? `<em style="color:#ccc;font-size:12px;">${vocabPartOfSpeech}</em> — ` : '') + (vocabDefinition || '');
-      const wrFullText = (wrPartOfSpeech ? `<em style="color:#ccc;font-size:12px;">${wrPartOfSpeech}</em> — ` : '') + (wrDefinition || 'Definition unavailable');
+      
       const cambridgeFullText = (cambridgePartOfSpeech ? `<em style="color:#ccc;font-size:12px;">${cambridgePartOfSpeech}</em> — ` : '') + cambridgeDefinition;
 
       const mwSlideHtml = `
@@ -1859,24 +1846,7 @@ function renderSearchResults(data) {
 </div>
               </div>`;
 
-      const wrSlideHtml = `
-          <div style="min-width:100%; box-sizing:border-box;"
-            data-source="wordreference.com"
-            data-link="${wrLink}"
-            data-full="${wrFullText.replace(/"/g, '&quot;')}">
-            <div class="ww-section-content">
-                ${wrPartOfSpeech ? `<em style="color:#ccc;font-size:12px;">${wrPartOfSpeech}</em> —` : ''}
-                
-                      ${wrDefinition
-                      ? (wrDefinition.length > 120 ? wrDefinition.substring(0, 120) + '...' : wrDefinition + '...')
-                      : 'Definition unavailable'}
-                    <a href="${wrLink}" target="_blank" style="text-decoration: underline; color:#ffffff; font-size:10px;">Read more</a>
-                </div>
-                <div class="ww-section-label" style="margin-top:8px;">
-                  <a href="${wrLink}" target="_blank" style="color:#0d5cab; text-decoration:none; display:block;">Wordreference.com</a>
-                  <span style="font-size:8px; color:#555;">https://www.wordreference.com</span>
-                </div>
-              </div>`;
+      
 
       const cambridgeSlideHtml = `
               <div style="min-width:100%; box-sizing:border-box;"
@@ -1903,7 +1873,6 @@ function renderSearchResults(data) {
       const allDefSlides = [];
       if (mwAvailable) allDefSlides.push({ source: 'merriam-webster.com', link: mwLink, full: mwFullText, html: mwSlideHtml });
       if (vocabAvailable) allDefSlides.push({ source: 'vocabulary.com', link: vocabLink, full: vocabFullText, html: vocabSlideHtml });
-      if (wrAvailable) allDefSlides.push({ source: 'wordreference.com', link: wrLink, full: wrFullText, html: wrSlideHtml });
       if (cambridgeDefAvailable) allDefSlides.push({ source: 'cambridge.org', link: cambridgeLink, full: cambridgeFullText, html: cambridgeSlideHtml });
 
       window._wwAllDefSlides = allDefSlides;
@@ -1913,7 +1882,7 @@ function renderSearchResults(data) {
       const mwPronLink = 'https://www.merriam-webster.com';
       const vocabPronLink = 'https://www.vocabulary.com';
       const cambridgePronLink = 'https://dictionary.cambridge.org';
-      const wrPronLink = `https://www.wordreference.com/definition/${word}`;
+      
 
       const mwPronSlideHtml = `
         <div style="min-width:100%; box-sizing:border-box;"
@@ -1957,26 +1926,9 @@ function renderSearchResults(data) {
           </div>
         </div>`;
 
-      const wrPronSlideHtml = `
-        <div style="min-width:100%; box-sizing:border-box;"
-          data-source="WordReference" data-link="${wrPronLink}"
-          data-full="${wrPronunciation}" data-audio="${wrAudio}">
-          <div class="ww-pronunciation-main">
-            <span class="ww-phonetic">${wrPronunciation}</span>
-            ${wrAudio ? `<button class="ww-audio-btn" onclick="playWordReferenceAudio()" title="Listen">▶</button>` : ''}
-          </div>
-          <div class="ww-section-label" style="margin-top:10px;">
-            <div style="font-size:9px;color:#0d5cab;">WordReference</div>
-            <div style="font-size:8px;color:#555;">${wrPronLink}</div>
-          </div>
-        </div>`;
+      
 
-      // WordReference audio uses wrAudio from this lookup.
-      window.playWordReferenceAudio = function() {
-        if (!wrAudio) return;
-        const audio = new Audio(wrAudio);
-        audio.play().catch(() => {});
-      };
+      
 
       const allPronSlides = [];
 
@@ -2007,14 +1959,7 @@ function renderSearchResults(data) {
         });
       }
 
-      if (wrPronunciation !== 'Pronunciation unavailable') {
-        allPronSlides.push({
-          source: 'WordReference',
-          link: wrPronLink,
-          full: wrPronunciation,
-          html: wrPronSlideHtml
-        });
-      }
+      
 
       window._wwAllPronSlides = allPronSlides;
       const visiblePronSlides = allPronSlides.slice(0, 3);
@@ -2360,7 +2305,7 @@ function renderSearchResults(data) {
 
                            ${
 {
-    'wordreference.com': 'WordReference',
+    
     'Cambridge': 'Cambridge',
     'Vocabulary.com': 'Vocabulary.com',
     'Merriam-Webster': 'Merriam-Webster'

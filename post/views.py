@@ -1611,43 +1611,7 @@ def vocabulary_lookup(request):
 
 
 
-def wordreference_lookup(request):
-    word = request.GET.get('word', '').strip()
 
-    if not word:
-        return JsonResponse({'definition': None})
-
-    try:
-        url = "https://www.wordreference.com/dictionary/definition"
-
-        headers = {
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/120.0.0.0 Safari/537.36"
-            ),
-            "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"
-        }
-
-        response = requests.get(
-            url,
-            params={'w': word},
-            headers=headers,
-            timeout=10
-        )
-
-        return JsonResponse({
-            'http_status': response.status_code,
-            'final_url': response.url,
-            'content_type': response.headers.get('Content-Type', ''),
-            'response_length': len(response.text),
-            'html_preview': response.text[:4000]
-        })
-
-    except Exception as e:
-        return JsonResponse({
-            'error': str(e)
-        })
 
 
 

@@ -1719,11 +1719,13 @@ function renderSearchResults(data) {
       fetchWithTimeout(`/vocabulary-lookup/?word=${encodeURIComponent(word)}`, {}, 8000)
         .then(r => r.json()).catch(() => null),
 
-      
+      fetchWithTimeout(`/wordreference-lookup/?word=${encodeURIComponent(word)}`, {}, 8000)
+        .then(r => r.json()).catch(() => null),
+
       fetchWithTimeout(`/cambridge-lookup/?word=${encodeURIComponent(word)}`, {}, 8000)
         .then(r => r.json()).catch(() => null)
 
-    ]).then(([translationData, mwData, vocabData, cambridgeData]) => {
+    ]).then(([translationData, mwData, vocabData, wrData, cambridgeData]) => {
 
 
 
@@ -1776,7 +1778,18 @@ function renderSearchResults(data) {
         if (vocabData.audio) vocabAudio = vocabData.audio;
       }
 
-      
+      let wrDefinition = null;
+      let wrPartOfSpeech = null;
+      let wrPronunciation = 'Pronunciation unavailable';
+      let wrAudio = '';
+
+      if (wrData) {
+        if (wrData.definition) wrDefinition = wrData.definition;
+        if (wrData.partOfSpeech) wrPartOfSpeech = wrData.partOfSpeech;
+        if (wrData.pronunciation) wrPronunciation = wrData.pronunciation;
+        if (wrData.audio) wrAudio = wrData.audio;
+      }
+
       let cambridgePronunciation = 'Pronunciation unavailable';
       cambridgeAudio = '';
       let cambridgeDefinition = 'Definition unavailable';
@@ -1790,7 +1803,7 @@ function renderSearchResults(data) {
 
       const mwAvailable = mwDefinition !== '—';
       const vocabAvailable = !!vocabDefinition && vocabDefinition !== 'Definition unavailable';
-      
+      const wrAvailable = !!wrDefinition && wrDefinition !== 'Definition unavailable';
       const cambridgeDefAvailable = !!cambridgeDefinition && cambridgeDefinition !== 'Definition unavailable';
 
       const mwPronunciationAvailable = mwPronunciation !== 'Pronunciation unavailable';
@@ -1803,7 +1816,7 @@ function renderSearchResults(data) {
 
       const mwLink = `https://www.merriam-webster.com/dictionary/${word}`;
       const vocabLink = `https://www.vocabulary.com/dictionary/${word}`;
-     
+      const wrLink = `https://www.wordreference.com/definition/${word}`;
       const cambridgeLink = `https://dictionary.cambridge.org/dictionary/english/${word}`;
 
       const mwFullText = (mwPartOfSpeech ? `<em style="color:#ccc;font-size:12px;">${mwPartOfSpeech}</em> — ` : '') + (mwDefinition || '');

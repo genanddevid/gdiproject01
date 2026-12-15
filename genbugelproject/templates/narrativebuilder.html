@@ -1142,6 +1142,124 @@ function safeAddListener(id, event, handler) {
     if (el) el.addEventListener(event, handler);
 }
 
+// ---- Scroll the writing box to the phrase a review suggestion points at ----
+function normalizeForMatch(str) {
+    const chars = [];
+    const map = [];
+    let lastWasSpace = false;
+    for (let i = 0; i < str.length; i++) {
+        let ch = str[i];
+        if (ch === '\u2018' || ch === '\u2019' || ch === '\u201B') ch = "'";
+        else if (ch === '\u201C' || ch === '\u201D') ch = '"';
+        else if (ch === '\u2013' || ch === '\u2014') ch = '-';
+        if (/\s/.test(ch)) {
+            if (lastWasSpace) continue;
+            ch = ' ';
+            lastWasSpace = true;
+        } else {
+            lastWasSpace = false;
+        }
+        const lower = ch.toLowerCase();
+        for (let k = 0; k < lower.length; k++) {
+            chars.push(lower[k]);
+            map.push(i);
+        }
+    }
+    return { text: chars.join(''), map: map };
+}
+
+function findPhraseIndex(fullText, phrase) {
+    if (!phrase) return null;
+    const exact = fullText.indexOf(phrase);
+    if (exact !== -1) return { start: exact, length: phrase.length };
+
+    const hay = normalizeForMatch(fullText);
+    const cleaned = phrase.replace(/^[\s"'\u201C\u201D\u2018\u2019]+|[\s"'\u201C\u201D\u2018\u2019]+$/g, '');
+    const tries = [cleaned];
+    const firstPart = cleaned.split(/\.{3}|\u2026/)[0].trim();
+    if (firstPart && firstPart !== cleaned) tries.push(firstPart);
+    const words = cleaned.split(/\s+/);
+    [6, 4, 3].forEach(function (n) {
+        if (words.length > n) tries.push(words.slice(0, n).join(' '));
+    });
+
+    for (let t = 0; t < tries.length; t++) {
+        const attempt = tries[t];
+        const needle = normalizeForMatch(attempt).text.trim();
+        if (!needle) continue;
+        if (needle.length < 10 && attempt !== cleaned) continue;
+        const pos = hay.text.indexOf(needle);
+        if (pos !== -1) {
+            const start = hay.map[pos];
+            const end = hay.map[pos + needle.length - 1] + 1;
+            return { start: start, length: end - start };
+        }
+    }
+    return null;
+}
+
+function measurePhraseTop(textarea, start, length) {
+    const cs = window.getComputedStyle(textarea);
+    const mirror = document.createElement('div');
+    ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontVariant', 'letterSpacing', 'wordSpacing',
+     'lineHeight', 'textTransform', 'textIndent', 'tabSize', 'paddingTop', 'paddingRight',
+     'paddingBottom', 'paddingLeft'].forEach(function (p) { mirror.style[p] = cs[p]; });
+    mirror.style.boxSizing = 'border-box';
+    mirror.style.width = textarea.clientWidth + 'px';
+    mirror.style.border = '0';
+    mirror.style.position = 'absolute';
+    mirror.style.top = '0';
+    mirror.style.left = '-9999px';
+    mirror.style.visibility = 'hidden';
+    mirror.style.whiteSpace = 'pre-wrap';
+    mirror.style.overflowWrap = 'break-word';
+    mirror.style.wordWrap = 'break-word';
+    mirror.appendChild(document.createTextNode(textarea.value.slice(0, start)));
+    const marker = document.createElement('span');
+    marker.textContent = textarea.value.slice(start, start + length) || '.';
+    mirror.appendChild(marker);
+    document.body.appendChild(mirror);
+    const top = marker.offsetTop;
+    document.body.removeChild(mirror);
+    return top;
+}
+
+function keepPhraseAndCardInView(textarea, phraseOffsetInBox) {
+    const card = document.getElementById('reviewResults');
+    if (!card) return;
+    const topBar = document.querySelector('.mobile-top-nav');
+    const bottomBar = document.querySelector('.mobile-bottom-nav');
+    const topLimit = (topBar ? topBar.offsetHeight : 0) + 10;
+    const bottomLimit = window.innerHeight - (bottomBar ? bottomBar.offsetHeight : 0) - 10;
+
+    const phraseY = textarea.getBoundingClientRect().top + phraseOffsetInBox;
+    const cardBottom = card.getBoundingClientRect().bottom;
+
+    const lowest = cardBottom - bottomLimit;  // scroll at least this much to see the whole card
+    const highest = phraseY - topLimit;       // scroll at most this much to keep the phrase visible
+    const delta = (lowest <= highest) ? Math.min(Math.max(0, lowest), highest) : highest;
+    if (Math.abs(delta) > 4) window.scrollBy({ top: delta, behavior: 'smooth' });
+}
+
+function scrollEditorToPhrase(phrase) {
+    const textarea = document.querySelector('textarea[name="content"]');
+    if (!textarea || !phrase) return;
+    const found = findPhraseIndex(textarea.value, phrase);
+    if (!found) {
+        console.log('Review: could not find this phrase in the text:', phrase);
+        return;
+    }
+    const phraseTop = measurePhraseTop(textarea, found.start, found.length);
+    const maxScroll = Math.max(0, textarea.scrollHeight - textarea.clientHeight);
+    const target = Math.max(0, Math.min(maxScroll, phraseTop - textarea.clientHeight * 0.65));
+    if (typeof textarea.scrollTo === 'function') {
+        textarea.scrollTo({ top: target, behavior: 'smooth' });
+    } else {
+        textarea.scrollTop = target;
+    }
+    keepPhraseAndCardInView(textarea, phraseTop - target);
+}
+
 safeAddListener('improveBtn', 'click', function() {
     const contentField = document.querySelector('textarea[name="content"]');
     const originalText = contentField.value.trim();
@@ -1244,18 +1362,7 @@ document.querySelectorAll('.review-category-btn').forEach(function(btn) {
             }
 
             function highlightIssueInPreview(originalText) {
-                const preview = document.getElementById('contentPreview');
-                if (!preview || !originalText) return;
-                const plainText = preview.textContent;
-                const index = plainText.indexOf(originalText);
-                if (index === -1) return;
-                const before = plainText.slice(0, index);
-                const match = plainText.slice(index, index + originalText.length);
-                const after = plainText.slice(index + originalText.length);
-                preview.innerHTML = escapeHtml(before) +
-                    '<mark style="background:#fff3a3; padding:1px 2px; border-radius:2px;">' +
-                    escapeHtml(match) +
-                    '</mark>' + escapeHtml(after);
+                scrollEditorToPhrase(originalText);
             }
 
             if (issues.length === 1) {

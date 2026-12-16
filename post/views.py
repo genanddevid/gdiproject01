@@ -1911,7 +1911,7 @@ def cambridge_lookup(request):
                     if item.find("h3") or item.find("h2"):
                         break
 
-                    definition_list = item.find("ol", recursive=False)
+                    definition_list = item if item.name == "ol" else item.find("ol", recursive=False)
 
                     if definition_list:
                         first_definition = definition_list.find(

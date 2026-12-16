@@ -1769,6 +1769,7 @@ from bs4 import BeautifulSoup
 
 
 
+
 def cambridge_lookup(request):
     from urllib.parse import quote, urljoin
     from django.http import JsonResponse
@@ -1799,48 +1800,56 @@ def cambridge_lookup(request):
 
         soup = BeautifulSoup(response.text, "html.parser")
 
-        # Find the English section
-        english_heading = soup.find("h2", id="English")
-
         pronunciation = ""
         audio_url = ""
         part_of_speech = ""
         definition = ""
 
-        if english_heading:
-            english_container = english_heading.parent
+        english_heading = soup.find("h2", id="English")
 
-            # Find English pronunciation
-            for heading in english_container.find_all_next(
-                ["h2", "h3"]
-            ):
-                if heading.name == "h2":
+        if english_heading:
+            english_section = english_heading.parent
+
+            # Get the English section's heading blocks.
+            section_blocks = []
+
+            for sibling in english_section.find_next_siblings():
+                if sibling.find("h2"):
                     break
 
-                if heading.get("id") == "Pronunciation":
-                    for element in heading.parent.find_all_next():
-                        if element.name in ("h2", "h3"):
+                section_blocks.append(sibling)
+
+            # Extract pronunciation.
+            for block in section_blocks:
+                heading = block.find("h3", id="Pronunciation")
+
+                if heading:
+                    for item in section_blocks[
+                        section_blocks.index(block) + 1:
+                    ]:
+                        if item.find("h3") or item.find("h2"):
                             break
 
                         if not pronunciation:
-                            ipa = element.select_one(".IPA")
+                            ipa = item.select_one(".IPA")
                             if ipa:
                                 pronunciation = ipa.get_text(
                                     " ", strip=True
                                 )
 
                         if not audio_url:
-                            audio = element.find(
+                            audio_link = item.find(
                                 "a",
                                 href=lambda href: href and (
-                                    ".ogg" in href or ".mp3" in href
+                                    ".ogg" in href.lower()
+                                    or ".mp3" in href.lower()
                                 )
                             )
 
-                            if audio:
+                            if audio_link:
                                 file_page = urljoin(
                                     "https://en.wiktionary.org",
-                                    audio["href"]
+                                    audio_link["href"]
                                 )
 
                                 file_response = requests.get(
@@ -1864,40 +1873,67 @@ def cambridge_lookup(request):
                                             file_page,
                                             audio_source["src"]
                                         )
+                                    else:
+                                        media_link = file_soup.select_one(
+                                            ".fullMedia a[href]"
+                                        )
+
+                                        if media_link:
+                                            audio_url = urljoin(
+                                                file_page,
+                                                media_link["href"]
+                                            )
 
                     break
 
-            # Find the first English part of speech and definition
-            for heading in english_container.find_all_next("h3"):
-                if heading.find_parent("h2"):
-                    break
+            # Extract the first available English part of speech.
+            valid_pos = {
+                "noun", "verb", "adjective", "adverb",
+                "pronoun", "preposition", "conjunction",
+                "interjection", "determiner", "numeral"
+            }
 
-                pos = heading.get("id", "").strip()
+            for index, block in enumerate(section_blocks):
+                pos_heading = block.find("h3")
 
-                if pos.lower() in (
-                    "noun", "verb", "adjective", "adverb",
-                    "pronoun", "preposition", "conjunction",
-                    "interjection", "determiner", "numeral"
-                ):
-                    part_of_speech = pos
+                if not pos_heading:
+                    continue
 
-                    for element in heading.parent.find_all_next():
-                        if element.name in ("h2", "h3"):
-                            break
+                pos = pos_heading.get("id", "").strip()
 
-                        if element.name == "ol":
-                            first_definition = element.find(
-                                "li", recursive=False
+                if pos.lower() not in valid_pos:
+                    continue
+
+                part_of_speech = pos
+
+                # Search only until the next section heading.
+                for item in section_blocks[index + 1:]:
+                    if item.find("h3") or item.find("h2"):
+                        break
+
+                    definition_list = item.find("ol", recursive=False)
+
+                    if definition_list:
+                        first_definition = definition_list.find(
+                            "li", recursive=False
+                        )
+
+                        if first_definition:
+                            # Exclude synonyms, antonyms and examples.
+                            for extra in first_definition.find_all(
+                                ["dl", "ul"],
+                                recursive=False
+                            ):
+                                extra.decompose()
+
+                            definition = first_definition.get_text(
+                                " ", strip=True
                             )
 
-                            if first_definition:
-                                definition = first_definition.get_text(
-                                    " ", strip=True
-                                )
-                                break
-
-                    if definition:
                         break
+
+                if definition:
+                    break
 
         return JsonResponse({
             "pronunciation": pronunciation,
@@ -1917,6 +1953,7 @@ def cambridge_lookup(request):
             "source": "Wiktionary",
             "error": str(e)
         })
+
 
 
 

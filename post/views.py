@@ -1822,10 +1822,8 @@ def cambridge_lookup(request):
             # Extract pronunciation.
             for block in section_blocks:
                 heading = block.find("h3", id="Pronunciation")
-                if heading:
-                    print("BANK PRONUNCIATION HTML:")
-                    print(block.prettify())
 
+    
                 if heading:
                     for item in section_blocks[
                         section_blocks.index(block) + 1:
@@ -1957,6 +1955,8 @@ def cambridge_lookup(request):
                                 definition.replace(" ,", ",")
                                 .replace(" .", ".")
                                 .replace(" ;", ";")
+                                .replace("( ", "(")
+                                .replace(" )", ")")
                             )
 
                         break

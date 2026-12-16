@@ -1894,12 +1894,15 @@ def cambridge_lookup(request):
             }
 
             for index, block in enumerate(section_blocks):
-                pos_heading = block.find("h3")
+                pos_heading = block.find(["h3", "h4"])
 
                 if not pos_heading:
                     continue
 
                 pos = pos_heading.get("id", "").strip()
+
+                if not pos:
+                    pos = pos_heading.get_text(" ", strip=True).strip()
 
                 if pos.lower() not in valid_pos:
                     continue

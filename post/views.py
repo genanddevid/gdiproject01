@@ -1937,7 +1937,11 @@ def cambridge_lookup(request):
 
                             definition = " ".join(" ".join(definition_parts).split())
 
-                            definition = definition.replace(" ,", ",").replace(" .", ".")
+                            definition = (
+                                definition.replace(" ,", ",")
+                                .replace(" .", ".")
+                                .replace(" ;", ";")
+                            )
 
                         break
 

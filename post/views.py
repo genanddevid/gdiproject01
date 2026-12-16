@@ -1768,8 +1768,9 @@ from bs4 import BeautifulSoup
 
 
 
+
 def cambridge_lookup(request):
-    from urllib.parse import quote
+    from urllib.parse import quote, urljoin
     from django.http import JsonResponse
 
     word = request.GET.get("word", "").strip()
@@ -1798,88 +1799,104 @@ def cambridge_lookup(request):
 
         soup = BeautifulSoup(response.text, "html.parser")
 
-        def get_section_elements(section_id):
-            marker = soup.find(id=section_id)
-
-            if not marker:
-                return None, []
-
-            heading = (
-                marker if marker.name in ("h2", "h3")
-                else marker.find_parent(["h2", "h3"])
-            )
-
-            if not heading:
-                return None, []
-
-            elements = []
-
-            for element in heading.find_all_next():
-                if element.name in ("h2", "h3"):
-                    break
-
-                elements.append(element)
-
-            return heading, elements
-
-        # Pronunciation section
-        pronunciation_heading, pronunciation_elements = (
-            get_section_elements("Pronunciation")
-        )
+        # Find the English section
+        english_heading = soup.find("h2", id="English")
 
         pronunciation = ""
         audio_url = ""
-
-        for element in pronunciation_elements:
-            if not pronunciation:
-                ipa = element.select_one(".IPA")
-
-                if ipa:
-                    pronunciation = ipa.get_text(" ", strip=True)
-
-            if not audio_url:
-                audio = element.find(
-                    "a",
-                    href=lambda href: href and (
-                        ".ogg" in href or ".mp3" in href
-                    )
-                )
-
-                if audio:
-                    audio_url = audio["href"]
-
-                    if audio_url.startswith("//"):
-                        audio_url = "https:" + audio_url
-                    elif audio_url.startswith("/"):
-                        audio_url = "https://en.wiktionary.org" + audio_url
-
-        # First English part of speech and definition
         part_of_speech = ""
         definition = ""
 
-        english_heading, english_elements = get_section_elements("English")
-
         if english_heading:
-            for element in english_elements:
-                if element.name == "h3":
-                    heading_text = element.get_text(" ", strip=True)
+            english_container = english_heading.parent
 
-                    if heading_text.lower() in (
-                        "noun", "verb", "adjective", "adverb",
-                        "pronoun", "preposition", "conjunction",
-                        "interjection"
-                    ):
-                        part_of_speech = heading_text
+            # Find English pronunciation
+            for heading in english_container.find_all_next(
+                ["h2", "h3"]
+            ):
+                if heading.name == "h2":
+                    break
 
-                        continue
+                if heading.get("id") == "Pronunciation":
+                    for element in heading.parent.find_all_next():
+                        if element.name in ("h2", "h3"):
+                            break
 
-                if part_of_speech and element.name == "ol":
-                    first_definition = element.find("li", recursive=False)
+                        if not pronunciation:
+                            ipa = element.select_one(".IPA")
+                            if ipa:
+                                pronunciation = ipa.get_text(
+                                    " ", strip=True
+                                )
 
-                    if first_definition:
-                        definition = first_definition.get_text(
-                            " ", strip=True
-                        )
+                        if not audio_url:
+                            audio = element.find(
+                                "a",
+                                href=lambda href: href and (
+                                    ".ogg" in href or ".mp3" in href
+                                )
+                            )
+
+                            if audio:
+                                file_page = urljoin(
+                                    "https://en.wiktionary.org",
+                                    audio["href"]
+                                )
+
+                                file_response = requests.get(
+                                    file_page,
+                                    headers=headers,
+                                    timeout=15
+                                )
+
+                                if file_response.status_code == 200:
+                                    file_soup = BeautifulSoup(
+                                        file_response.text,
+                                        "html.parser"
+                                    )
+
+                                    audio_source = file_soup.select_one(
+                                        "audio source[src]"
+                                    )
+
+                                    if audio_source:
+                                        audio_url = urljoin(
+                                            file_page,
+                                            audio_source["src"]
+                                        )
+
+                    break
+
+            # Find the first English part of speech and definition
+            for heading in english_container.find_all_next("h3"):
+                if heading.find_parent("h2"):
+                    break
+
+                pos = heading.get("id", "").strip()
+
+                if pos.lower() in (
+                    "noun", "verb", "adjective", "adverb",
+                    "pronoun", "preposition", "conjunction",
+                    "interjection", "determiner", "numeral"
+                ):
+                    part_of_speech = pos
+
+                    for element in heading.parent.find_all_next():
+                        if element.name in ("h2", "h3"):
+                            break
+
+                        if element.name == "ol":
+                            first_definition = element.find(
+                                "li", recursive=False
+                            )
+
+                            if first_definition:
+                                definition = first_definition.get_text(
+                                    " ", strip=True
+                                )
+                                break
+
+                    if definition:
                         break
 
         return JsonResponse({

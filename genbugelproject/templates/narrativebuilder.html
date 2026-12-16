@@ -118,7 +118,7 @@
         style="align-items: center; display: inline-flex; gap: 4px; background: none; color: #333; border: none;
         padding: 4px 0px; font-size: 13px; font-weight: 600; letter-spacing: -0.3px; cursor: pointer;">
   <span style="text-decoration: underline; text-decoration-color: #aaa; text-underline-offset: 1px;">
-    Review your writing
+    Review writing
   </span>
   <span aria-hidden="true" style="text-decoration: none; color: #666;">&rsaquo;</span>
 </button>
@@ -1260,6 +1260,118 @@ function scrollEditorToPhrase(phrase) {
     keepPhraseAndCardInView(textarea, phraseTop - target);
 }
 
+// ---- Show the flagged phrase in red inside the writing box ----
+let redState = null;
+
+(function addRedModeStyle() {
+    if (document.getElementById('review-red-mode-style')) return;
+    const style = document.createElement('style');
+    style.id = 'review-red-mode-style';
+    style.textContent =
+        'textarea.review-red-mode{' +
+        'color:transparent !important;' +
+        '-webkit-text-fill-color:transparent !important;' +
+        'background-color:transparent !important;' +
+        'caret-color:var(--rr-caret,#000) !important;' +
+        'position:relative !important;z-index:1 !important;}';
+    document.head.appendChild(style);
+})();
+
+function escapeForRed(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function syncRedBackdrop() {
+    if (!redState) return;
+    const ta = redState.textarea;
+    const b = redState.backdrop;
+    b.style.top = (ta.offsetTop + ta.clientTop) + 'px';
+    b.style.left = (ta.offsetLeft + ta.clientLeft) + 'px';
+    b.style.width = ta.clientWidth + 'px';
+    b.style.height = ta.clientHeight + 'px';
+    redState.inner.style.transform = 'translateY(' + (-ta.scrollTop) + 'px)';
+}
+
+function clearRedPhrase() {
+    if (!redState) return;
+    const s = redState;
+    redState = null;
+    s.textarea.classList.remove('review-red-mode');
+    s.textarea.style.removeProperty('--rr-caret');
+    s.textarea.removeEventListener('scroll', s.onScroll);
+    window.removeEventListener('resize', s.onScroll);
+    if (s.observer) s.observer.disconnect();
+    if (s.backdrop.parentNode) s.backdrop.parentNode.removeChild(s.backdrop);
+    s.parent.style.position = s.prevPosition;
+}
+
+function showRedPhrase(phrase) {
+    try {
+        const ta = document.querySelector('textarea[name="content"]');
+        if (!ta || !phrase) { clearRedPhrase(); return; }
+        const found = findPhraseIndex(ta.value, phrase);
+        if (!found) { clearRedPhrase(); return; }
+
+        if (!redState) {
+            const cs = window.getComputedStyle(ta);
+            const parent = ta.parentElement;
+            const prevPosition = parent.style.position;
+            if (window.getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+
+            const backdrop = document.createElement('div');
+            backdrop.setAttribute('aria-hidden', 'true');
+            backdrop.style.position = 'absolute';
+            backdrop.style.overflow = 'hidden';
+            backdrop.style.pointerEvents = 'none';
+            backdrop.style.zIndex = '0';
+            backdrop.style.margin = '0';
+            backdrop.style.backgroundColor = cs.backgroundColor;
+
+            const inner = document.createElement('div');
+            ['fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'fontVariant', 'fontStretch',
+             'letterSpacing', 'wordSpacing', 'lineHeight', 'textTransform', 'textIndent', 'tabSize',
+             'textAlign', 'direction', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft']
+                .forEach(function (p) { inner.style[p] = cs[p]; });
+            inner.style.color = cs.color;
+            inner.style.boxSizing = 'border-box';
+            inner.style.width = '100%';
+            inner.style.margin = '0';
+            inner.style.border = '0';
+            inner.style.whiteSpace = 'pre-wrap';
+            inner.style.overflowWrap = 'break-word';
+            inner.style.wordWrap = 'break-word';
+            backdrop.appendChild(inner);
+            parent.insertBefore(backdrop, ta);
+
+            const onScroll = function () { syncRedBackdrop(); };
+            ta.addEventListener('scroll', onScroll);
+            window.addEventListener('resize', onScroll);
+            let observer = null;
+            if (window.ResizeObserver) { observer = new ResizeObserver(onScroll); observer.observe(ta); }
+
+            redState = { textarea: ta, parent: parent, prevPosition: prevPosition,
+                         backdrop: backdrop, inner: inner, onScroll: onScroll, observer: observer };
+            ta.style.setProperty('--rr-caret', cs.color);
+            ta.classList.add('review-red-mode');
+        }
+
+        const v = ta.value;
+        redState.inner.innerHTML =
+            escapeForRed(v.slice(0, found.start)) +
+            '<span style="color:#c00;">' + escapeForRed(v.slice(found.start, found.start + found.length)) + '</span>' +
+            escapeForRed(v.slice(found.start + found.length)) + '\u200b';
+        syncRedBackdrop();
+    } catch (err) {
+        console.log('Review: could not show the red phrase:', err);
+        clearRedPhrase();
+    }
+}
+
+document.addEventListener('input', function (e) {
+    if (e.target && e.target.matches && e.target.matches('textarea[name="content"]')) clearRedPhrase();
+});
+
+
 safeAddListener('improveBtn', 'click', function() {
     const contentField = document.querySelector('textarea[name="content"]');
     const originalText = contentField.value.trim();
@@ -1316,6 +1428,11 @@ safeAddListener('reviewBtn', 'click', function() {
     panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
 });
 
+safeAddListener('reviewBtn', 'click', function() {
+    const panel = document.getElementById('reviewPanel');
+    if (panel && panel.style.display === 'none') clearRedPhrase();
+});
+
 document.querySelectorAll('.review-category-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
         const category = this.dataset.category;
@@ -1327,6 +1444,7 @@ document.querySelectorAll('.review-category-btn').forEach(function(btn) {
         });
         this.style.background = '#000'; this.style.color = '#fff';
 
+        clearRedPhrase();
         resultsDiv.innerHTML = `<div style="text-align:center; padding:20px 0; color:#888; font-size:13px;">Reviewing your ${category}...</div>`;
 
         fetch('/review-writing/', {
@@ -1362,9 +1480,10 @@ document.querySelectorAll('.review-category-btn').forEach(function(btn) {
             }
 
             function highlightIssueInPreview(originalText) {
+                showRedPhrase(originalText);
                 scrollEditorToPhrase(originalText);
             }
-
+            
             if (issues.length === 1) {
                 resultsDiv.innerHTML = issueCard(issues[0]);
                 highlightIssueInPreview(issues[0].original);

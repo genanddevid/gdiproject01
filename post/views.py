@@ -1767,6 +1767,7 @@ from bs4 import BeautifulSoup
 
 
 
+
 def cambridge_lookup(request):
     from urllib.parse import quote
     from django.http import JsonResponse
@@ -1797,48 +1798,89 @@ def cambridge_lookup(request):
 
         soup = BeautifulSoup(response.text, "html.parser")
 
-        pronunciation = ""
-        definition = ""
-        part_of_speech = ""
-        audio_url = ""
+        def get_section_elements(section_id):
+            marker = soup.find(id=section_id)
 
-        # Find the English section
-        english_heading = soup.find(
-            id="English",
-            attrs={"class": "mw-heading"}
-        )
+            if not marker:
+                return None, []
 
-        if english_heading:
-            for element in english_heading.find_all_next():
-                if element.name == "h2":
+            heading = (
+                marker if marker.name in ("h2", "h3")
+                else marker.find_parent(["h2", "h3"])
+            )
+
+            if not heading:
+                return None, []
+
+            elements = []
+
+            for element in heading.find_all_next():
+                if element.name in ("h2", "h3"):
                     break
 
-                if element.name in ("h3", "h4"):
-                    heading_text = element.get_text(" ", strip=True).lower()
+                elements.append(element)
 
-                    if heading_text in ("noun", "verb", "adjective", "adverb"):
+            return heading, elements
+
+        # Pronunciation section
+        pronunciation_heading, pronunciation_elements = (
+            get_section_elements("Pronunciation")
+        )
+
+        pronunciation = ""
+        audio_url = ""
+
+        for element in pronunciation_elements:
+            if not pronunciation:
+                ipa = element.select_one(".IPA")
+
+                if ipa:
+                    pronunciation = ipa.get_text(" ", strip=True)
+
+            if not audio_url:
+                audio = element.find(
+                    "a",
+                    href=lambda href: href and (
+                        ".ogg" in href or ".mp3" in href
+                    )
+                )
+
+                if audio:
+                    audio_url = audio["href"]
+
+                    if audio_url.startswith("//"):
+                        audio_url = "https:" + audio_url
+                    elif audio_url.startswith("/"):
+                        audio_url = "https://en.wiktionary.org" + audio_url
+
+        # First English part of speech and definition
+        part_of_speech = ""
+        definition = ""
+
+        english_heading, english_elements = get_section_elements("English")
+
+        if english_heading:
+            for element in english_elements:
+                if element.name == "h3":
+                    heading_text = element.get_text(" ", strip=True)
+
+                    if heading_text.lower() in (
+                        "noun", "verb", "adjective", "adverb",
+                        "pronoun", "preposition", "conjunction",
+                        "interjection"
+                    ):
                         part_of_speech = heading_text
+
                         continue
 
-                if not definition:
-                    sense = element.select_one(".sense")
-                    if sense:
-                        definition = sense.get_text(" ", strip=True)
+                if part_of_speech and element.name == "ol":
+                    first_definition = element.find("li", recursive=False)
 
-                if not pronunciation:
-                    ipa = element.select_one(".IPA")
-                    if ipa:
-                        pronunciation = ipa.get_text(" ", strip=True)
-
-                if not audio_url:
-                    audio = element.select_one("audio source")
-                    if audio:
-                        audio_url = audio.get("src", "")
-
-                        if audio_url.startswith("//"):
-                            audio_url = "https:" + audio_url
-                        elif audio_url.startswith("/"):
-                            audio_url = "https://en.wiktionary.org" + audio_url
+                    if first_definition:
+                        definition = first_definition.get_text(
+                            " ", strip=True
+                        )
+                        break
 
         return JsonResponse({
             "pronunciation": pronunciation,

@@ -1766,73 +1766,99 @@ import requests
 from bs4 import BeautifulSoup
 
 
+
 def cambridge_lookup(request):
+    from urllib.parse import quote
+    from django.http import JsonResponse
+
     word = request.GET.get("word", "").strip()
 
     if not word:
         return JsonResponse({"error": "Missing word"}, status=400)
 
-    url = f"https://dictionary.cambridge.org/dictionary/english/{word}"
+    url = f"https://en.wiktionary.org/wiki/{quote(word)}"
 
     headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/137.0.0.0 Safari/537.36"
-        )
+        "User-Agent": "BaytruyenWriteWord/1.0 (educational dictionary lookup)"
     }
 
     try:
-        response = requests.get(url, headers=headers, timeout=10)
+        response = requests.get(url, headers=headers, timeout=15)
 
         if response.status_code != 200:
             return JsonResponse({
-                "http_status": response.status_code,
-                "final_url": response.url,
-                "content_type": response.headers.get("Content-Type", ""),
-                "response_length": len(response.text),
-                "html_preview": response.text[:1000],
-                "source": "Cambridge"
+                "pronunciation": "",
+                "audio": "",
+                "definition": "",
+                "partOfSpeech": "",
+                "source": "Wiktionary",
+                "http_status": response.status_code
             })
 
         soup = BeautifulSoup(response.text, "html.parser")
-        
 
-        ipa = soup.select_one(".ipa")
-
-        pronunciation = ipa.get_text(" ", strip=True) if ipa else ""
-
-        def_tag = soup.select_one(".def")
-        definition = def_tag.get_text(" ", strip=True) if def_tag else ""
-
-        pos_tag = soup.select_one(".pos")
-        part_of_speech = pos_tag.get_text(" ", strip=True) if pos_tag else ""
-
+        pronunciation = ""
+        definition = ""
+        part_of_speech = ""
         audio_url = ""
 
-        audio = soup.select_one("source[type='audio/mpeg']")
+        # Find the English section
+        english_heading = soup.find(
+            id="English",
+            attrs={"class": "mw-heading"}
+        )
 
-        if audio:
-            audio_url = audio.get("src", "")
+        if english_heading:
+            for element in english_heading.find_all_next():
+                if element.name == "h2":
+                    break
 
-            if audio_url.startswith("//"):
-                audio_url = "https:" + audio_url
-            elif audio_url.startswith("/"):
-                audio_url = "https://dictionary.cambridge.org" + audio_url
+                if element.name in ("h3", "h4"):
+                    heading_text = element.get_text(" ", strip=True).lower()
+
+                    if heading_text in ("noun", "verb", "adjective", "adverb"):
+                        part_of_speech = heading_text
+                        continue
+
+                if not definition:
+                    sense = element.select_one(".sense")
+                    if sense:
+                        definition = sense.get_text(" ", strip=True)
+
+                if not pronunciation:
+                    ipa = element.select_one(".IPA")
+                    if ipa:
+                        pronunciation = ipa.get_text(" ", strip=True)
+
+                if not audio_url:
+                    audio = element.select_one("audio source")
+                    if audio:
+                        audio_url = audio.get("src", "")
+
+                        if audio_url.startswith("//"):
+                            audio_url = "https:" + audio_url
+                        elif audio_url.startswith("/"):
+                            audio_url = "https://en.wiktionary.org" + audio_url
 
         return JsonResponse({
             "pronunciation": pronunciation,
             "audio": audio_url,
             "definition": definition,
             "partOfSpeech": part_of_speech,
-            "source": "Cambridge"
+            "source": "Wiktionary",
+            "url": url
         })
 
-    except Exception:
+    except Exception as e:
         return JsonResponse({
             "pronunciation": "",
-            "source": "Cambridge"
+            "audio": "",
+            "definition": "",
+            "partOfSpeech": "",
+            "source": "Wiktionary",
+            "error": str(e)
         })
+
 
 
 def log_read_time(request):

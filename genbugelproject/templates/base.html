@@ -1817,7 +1817,7 @@ function renderSearchResults(data) {
       const mwLink = `https://www.merriam-webster.com/dictionary/${word}`;
       const vocabLink = `https://www.vocabulary.com/dictionary/${word}`;
       const wrLink = `https://www.wordreference.com/definition/${word}`;
-      const cambridgeLink = `https://dictionary.cambridge.org/dictionary/english/${word}`;
+      const cambridgeLink = (cambridgeData && cambridgeData.url) || `https://en.wiktionary.org/wiki/${encodeURIComponent(word)}`;
 
       const mwFullText = (mwPartOfSpeech ? `<em style="color:#ccc;font-size:12px;">${mwPartOfSpeech}</em> — ` : '') + (mwDefinition || '');
       const vocabFullText = (vocabPartOfSpeech ? `<em style="color:#ccc;font-size:12px;">${vocabPartOfSpeech}</em> — ` : '') + (vocabDefinition || '');

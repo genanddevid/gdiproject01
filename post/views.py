@@ -1926,9 +1926,11 @@ def cambridge_lookup(request):
                             ):
                                 extra.decompose()
 
-                            definition = first_definition.get_text(
-                                " ", strip=True
+                            definition = " ".join(
+                                first_definition.get_text(" ", strip=True).split()
                             )
+
+                            definition = definition.replace(" ,", ",").replace(" .", ".")
 
                         break
 

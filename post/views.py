@@ -1921,19 +1921,25 @@ def cambridge_lookup(request):
                             "li", recursive=False
                         )
 
+                        
                         if first_definition:
                             # Extract only the actual definition text.
                             definition_parts = []
 
                             for element in first_definition.contents:
-                                if getattr(element, "name", None) in ["dl", "ul", "ol"]:
+                                if getattr(element, "name", None) in ["dl", "ul", "ol", "style", "script"]:
                                     continue
 
-                                definition_parts.append(
-                                    element.get_text(" ", strip=True)
-                                    if hasattr(element, "get_text")
-                                    else str(element).strip()
-                                )
+                                if hasattr(element, "get_text"):
+                                    text = element.get_text(" ", strip=True)
+                                else:
+                                    text = str(element).strip()
+
+                                # Exclude Wiktionary date metadata.
+                                if "defdate" in text or "mw-parser-output" in text:
+                                    continue
+
+                                definition_parts.append(text)
 
                             definition = " ".join(" ".join(definition_parts).split())
 
@@ -1944,6 +1950,7 @@ def cambridge_lookup(request):
                             )
 
                         break
+
 
                 if definition:
                     break

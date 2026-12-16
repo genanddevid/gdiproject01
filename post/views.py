@@ -1919,16 +1919,20 @@ def cambridge_lookup(request):
                         )
 
                         if first_definition:
-                            # Exclude synonyms, antonyms and examples.
-                            for extra in first_definition.find_all(
-                                ["dl", "ul"],
-                                recursive=False
-                            ):
-                                extra.decompose()
+                            # Extract only the actual definition text.
+                            definition_parts = []
 
-                            definition = " ".join(
-                                first_definition.get_text(" ", strip=True).split()
-                            )
+                            for element in first_definition.contents:
+                                if getattr(element, "name", None) in ["dl", "ul", "ol"]:
+                                    continue
+
+                                definition_parts.append(
+                                    element.get_text(" ", strip=True)
+                                    if hasattr(element, "get_text")
+                                    else str(element).strip()
+                                )
+
+                            definition = " ".join(" ".join(definition_parts).split())
 
                             definition = definition.replace(" ,", ",").replace(" .", ".")
 

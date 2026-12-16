@@ -1831,12 +1831,19 @@ def cambridge_lookup(request):
                             break
 
                         if not pronunciation:
-                            ipa = item.select_one(".IPA")
-                            if ipa:
-                                pronunciation = ipa.get_text(
+                            ipa_elements = item.select(".IPA")
+
+                            for ipa in ipa_elements:
+                                candidate = ipa.get_text(" ", strip=True)
+
+                                if candidate.startswith("/") and candidate.endswith("/"):
+                                    pronunciation = candidate
+                                    break
+
+                            if not pronunciation and ipa_elements:
+                                pronunciation = ipa_elements[0].get_text(
                                     " ", strip=True
                                 )
-
                         if not audio_url:
                             audio_link = item.find(
                                 "a",

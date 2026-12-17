@@ -109,11 +109,12 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
           </div>
        
         <!-- Time -->
-        <time datetime="{{ post.posted|date:'c' }}" 
-              style="margin-top: 7px; font-size: 11px; color: rgb(100, 100, 100); font-weight:100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif; 
-              ">
-          {{ post.posted }}
-        </time>
+     
+        <time datetime="{{ post.posted|date:'c' }}"
+  style="margin-top: 7px; font-size: 11px; color: rgb(100, 100, 100); font-weight: 100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif;">
+  {{ post.posted|date:"M. j, Y" }}<span style="display: inline-block; margin: 0 3px; font-weight: 700; color: #3a3a3a;">&middot;</span>{{ post.posted|time:"g:i A" }}
+</time>
+
          </div>
       </div> 
     </div>

@@ -93,7 +93,7 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
                   {{ post.user.profile.first_name }} {{ post.user.profile.last_name }}
                 </p>
                 {% else %}
-                <p class="title is-4" style="color:rgb(100, 100, 100); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">{{ post.user.username }}</p>
+                <p class="title is-4" style="color:rgb(95, 95, 95); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">{{ post.user.username }}</p>
                 {% endif %}
               </a>
             </div>
@@ -111,8 +111,8 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
         <!-- Time -->
      
         <time datetime="{{ post.posted|date:'c' }}"
-  style="margin-top: 7px; font-size: 11px; color: rgb(100, 100, 100); font-weight: 100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif;">
-  {{ post.posted|date:"M. j, Y" }}<span style="display: inline-block; margin: 0 3px; font-weight: 700; color: #3a3a3a;">&middot;</span>{{ post.posted|time:"g:i A" }}
+  style="margin-top: 7px; font-size: 11px; color: rgb(95, 95, 95); font-weight: 100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif;">
+  {{ post.posted|date:"N j, Y" }}<span style="display: inline-block; margin: 0 3px; font-weight: 700; color: #3a3a3a;">&middot;</span>{{ post.posted|time:"g:i A" }}
 </time>
 
          </div>

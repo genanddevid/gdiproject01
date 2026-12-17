@@ -83,7 +83,7 @@
                 <div class="media-content" style="margin-left: -10px;">
                   <a href="{% url 'profile' post_item.user.username %}" onclick="event.stopPropagation();" style="-webkit-tap-highlight-color: transparent;">
                     <p class="title is-4" style="font-size: 11.0px; font-weight: 400; letter-spacing: -0.4px;
-                    margin: 0px; color: rgb(100, 100, 100); font-family: 'Inter', sans-serif;">
+                    margin: 0px; color: rgb(95, 95, 95); font-family: 'Inter', sans-serif;">
                       {% if post_item.user.profile.first_name %}
                         {{ post_item.user.profile.first_name }} {{ post_item.user.profile.last_name }}
                       {% else %}
@@ -114,8 +114,8 @@
               </div>
               <div style="margin-top: -20px;">
                 <time datetime="{{ post.posted|date:'c' }}"
-  style="margin-top: 7px; font-size: 11px; color: rgb(100, 100, 100); font-weight: 100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif;">
-  {{ post.posted|date:"M. j, Y" }}<span style="display: inline-block; margin: 0 3px; font-weight: 700; color: #3a3a3a;">&middot;</span>{{ post.posted|time:"g:i A" }}
+  style="margin-top: 7px; font-size: 11px; color: rgb(95, 95, 95); font-weight: 100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif;">
+  {{ post.posted|date:"N j, Y" }}<span style="display: inline-block; margin: 0 3px; font-weight: 700; color: #3a3a3a;">&middot;</span>{{ post.posted|time:"g:i A" }}
 </time>
               </div>
             </div>

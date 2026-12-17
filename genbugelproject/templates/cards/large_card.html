@@ -130,12 +130,15 @@ margin-top: -20px !important;
               <a href="#">#responsive</a>-->    
               
               <div class="timeset" style="margin-top: -15px;">
-                <time datetime="2016-1-1" style="color: rgb(85, 85, 85); font-weight:400; letter-spacing: -0.2px; font-family: 'Inter', sans-serif;
-                  font-size: 10.9px;">{{ post_item.posted }}</time>
-              </div>
+  <time datetime="{{ post_item.posted|date:'Y-m-d' }}"
+    style="color: rgb(85, 85, 85); font-weight: 400; letter-spacing: -0.2px; font-family: 'Inter', sans-serif; font-size: 10.9px;">
+    {{ post_item.posted|date:"M. j, Y" }}<span style="display: inline-block; margin: 0 3px; font-weight: 700; color: #3a3a3a;">&middot;</span>{{ post_item.posted|time:"g:i A" }}
+  </time>
+</div>
             </div>
-          
+            
 
+            
           
         </div>
 

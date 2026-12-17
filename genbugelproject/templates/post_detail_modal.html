@@ -105,13 +105,17 @@
               {{ post.posted|date:"N j, Y" }}<span class="baytruyen-byline-dot" style="
               display: inline-block;
               margin: 0 3px;
-              font-size: 0.95rem;
-              font-weight:bolder;
+              font-size: 0.85rem;
+              font-weight:700;
               color: #1f1f1f;
               vertical-align: baseline;">&middot;</span>{{ post.posted|time:"g:i A" }}
               </p>
           </div>
         </div>   
+
+        style="margin-top: 7px; font-size: 11px; color: rgb(95, 95, 95); font-weight: 100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif;">
+  {{ post.posted|date:"N j, Y" }}<span style="display: inline-block; margin: 0 3px; font-weight: 700; color: #3a3a3a;">&middot;</span>{{ post.posted|time:"g:i A" }}
+</time>
 
         <style>
           @media (max-width: 768px) {

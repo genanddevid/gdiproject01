@@ -176,7 +176,7 @@
 }
 
 .ig-submit-btn {
-  background: #0095f6 !important;
+  background: #1f1f1f !important;
   color: #ffffff !important;
   border: none !important;
   border-radius: 8px !important;
@@ -186,8 +186,13 @@
   height: auto !important;
   transition: background 0.15s ease;
 }
-.ig-submit-btn:hover { background: #1877f2 !important; }
-.ig-submit-btn:active { background: #00376b !important; }
+.ig-submit-btn:hover,
+.ig-submit-btn:focus {
+  background: #1f1f1f !important;
+}
+.ig-submit-btn:active {
+  background: #1f1f1f !important;
+}
 
 .notification.is-danger.is-light {
   background: #fff5f5 !important;

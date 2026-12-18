@@ -97,16 +97,12 @@ class EditProfileForm(forms.ModelForm):
         required=True
     )
 
-    profile_info = forms.CharField(
-        widget=forms.Textarea(attrs={'class': 'input is-medium'}),
-        max_length=500,
-        required=False
-    )
+    
     profile_info = forms.CharField(
     widget=forms.Textarea(
         attrs={
             'class': 'textarea',
-            'rows': 2,
+            'rows': 1,
             'placeholder': 'Write a short bio...',
         }
     ),

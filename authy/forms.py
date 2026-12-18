@@ -102,6 +102,17 @@ class EditProfileForm(forms.ModelForm):
         max_length=500,
         required=False
     )
+    profile_info = forms.CharField(
+    widget=forms.Textarea(
+        attrs={
+            'class': 'textarea',
+            'rows': 2,
+            'placeholder': 'Write a short bio...',
+        }
+    ),
+    max_length=500,
+    required=False,
+)
 
     class Meta:
         model = Profile

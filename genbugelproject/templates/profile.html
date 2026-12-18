@@ -101,7 +101,7 @@
 
                 <div class="media-content" style="display: flex; flex-direction: column; align-items: center;">
                     
-                    <h5 style="font-weight: 900; font-size: 23px;">
+                    <h5 style="font-weight: 900; font-size: 21px;">
                         {% if profile.first_name and profile.last_name %}
                         {{ profile.first_name }} {{ profile.last_name }}
                         {% elif profile.first_name %}
@@ -115,7 +115,7 @@
                     <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">                        
                         <button id="toggleStatBtn" class="button porsche-btn porsche-btn-icon" onclick="toggleProfileStats()" aria-label="More options">
        
-                          <i id="toggleIcon" class="material-icons md-dark">arrow_drop_down</i>
+                          <i id="toggleIcon" class="material-icons">arrow_drop_down</i>
                         </button>
                         
                         {% if user.is_authenticated and user == profile.user %}
@@ -242,7 +242,7 @@
   .profile-stats-nav.porsche-stats .heading {
     margin: 0 !important;
     padding: 0;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     letter-spacing: 0.01em;
     text-transform: none;
@@ -253,7 +253,7 @@
   .profile-stats-nav.porsche-stats .subtitle {
     margin: 0 !important;
     padding: 0;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.15;
     color: #1b1b1b;

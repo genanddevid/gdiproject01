@@ -285,6 +285,30 @@
   }*/
 </style>
 
+<style>
+.porsche-btn,
+.porsche-btn:focus,
+.porsche-btn:active,
+.porsche-btn:focus:not(:active) {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.porsche-btn:active {
+  border-color: #1b1b1b;
+  background: #f5f5f5;
+  color: #1b1b1b;
+}
+
+/* Keyboard users still get a crisp, non-blue focus ring */
+.porsche-btn:focus-visible {
+  outline: 2px solid #1b1b1b !important;
+  outline-offset: 2px;
+}
+</style>
+
+
 <nav class="level is-mobile profile-stats-nav porsche-stats" aria-label="Profile statistics">
   <div class="level-item has-text-centered">
     <div class="stat-stack">

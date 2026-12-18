@@ -26,7 +26,7 @@
               style="-webkit-touch-callout: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;">Edit Profile</h3>
 
               <div class="field">
-                <label class="label is-medium">Profile Picture</label>
+                <label class="label is-medium">Profile Photo</label>
                 <div class="control ig-picture-field">
                   {{ form.picture }}
                 </div>
@@ -157,7 +157,8 @@
   color: #262626 !important;
   box-shadow: none !important;
   transition: border-color 0.15s ease, background 0.15s ease;
-  overflow-y: hidden !important; 
+  overflow-y: auto !important; 
+  resize: vertical;
 }
 .card-content input:focus,
 .card-content textarea:focus,

@@ -100,8 +100,8 @@
 
 
                 <div class="media-content" style="display: flex; flex-direction: column; align-items: center;">
-                    <h5 style="font-weight: 450; font-size: 25px; margin-bottom: 13px; -webkit-touch-callout: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;">@{{ profile.user }}</h5>
-                    <h5 style="font-weight: 500; font-size: 15px;">
+                    
+                    <h5 style="font-weight: 900; font-size: 23px;">
                         {% if profile.first_name and profile.last_name %}
                         {{ profile.first_name }} {{ profile.last_name }}
                         {% elif profile.first_name %}
@@ -109,7 +109,8 @@
                         {% elif profile.last_name %}
                         {{ profile.last_name }}
                         {% endif %}
-                    </h5>           
+                    </h5> 
+                    <h5 style="font-weight: 450; font-size: 15px; margin-bottom: 13px; -webkit-touch-callout: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;">@{{ profile.user }}</h5>   
                     
                     <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
                         <button id="toggleStatBtn" class="button is-link" onclick="toggleProfileStats()">

@@ -165,46 +165,122 @@
                 <!-- Subscribers -->
                  {% if user.is_authenticated and user == profile.user %}
                  <div id="profileStatsBlock" style="width: 100%;">
-                <nav class="level is-mobile profile-stats-nav">
+                <style>
+  .profile-stats-nav.porsche-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    margin: 20px 0 0;
+    padding: 14px 0;
+    border-top: 1px solid #eaeaea;
+    border-bottom: 1px solid #eaeaea;
+    background: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
 
-                    
-                    
+  .profile-stats-nav.porsche-stats .level-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 !important;
+    padding: 2px 6px;
+    min-width: 0;
+    position: relative;
+  }
 
-                    <div class="level-item has-text-centered">
-                        <div>
-                            <p class="heading">Subscribers</p>
-                            <p class="subtitle" style="font-size: 17px;">{{ followers_count }}</p>
-                        </div>
-                    </div>
+  .profile-stats-nav.porsche-stats .level-item + .level-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    height: 64%;
+    width: 1px;
+    background: #eaeaea;
+  }
 
-                    <div class="level-item has-text-centered">
-                        <div>
-                            <p class="heading">Subscribing</p>
-                            <p class="subtitle" style="font-size: 17px;">{{ following_count }}</p>
-                        </div>
-                    </div>
+  .profile-stats-nav.porsche-stats .stat-stack {
+    display: flex;
+    flex-direction: column-reverse; /* Number on top, label beneath */
+    align-items: center;
+    gap: 3px;
+  }
 
-                    <div class="level-item has-text-centered">
-                        <div>
-                            <p class="heading">Posts</p>
-                            <p class="subtitle" style="font-size: 17px;">{{ posts_count }}</p>
-                        </div>
-                    </div>
+  .profile-stats-nav.porsche-stats .heading {
+    margin: 0 !important;
+    padding: 0;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: #6e6e6e;
+  }
 
-                    <div class="level-item has-text-centered">
-                        <div>
-                            <p class="heading">Likes</p>
-                            <p class="subtitle" style="font-size: 17px;">{{ likes_count }}</p>
-                        </div>
-                    </div>
+  .profile-stats-nav.porsche-stats .subtitle {
+    margin: 0 !important;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: #1b1b1b;
+    font-variant-numeric: tabular-nums;
+  }
 
-                    <!--<div class="level-item has-text-centered">
-                        <div>
-                            <p class="heading">Comments</p>
-                            <p class="subtitle">{{ comment_count }}</p>
-                        </div>
-                    </div>-->
-                </nav>
+  /* Optional: use on clickable stats (e.g., Subscribers / Subscribing) */
+  .profile-stats-nav.porsche-stats .stat-link {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.15s ease;
+  }
+
+  .profile-stats-nav.porsche-stats .stat-link:hover .subtitle,
+  .profile-stats-nav.porsche-stats .stat-link:focus-visible .subtitle {
+    color: #a41c1c;
+  }
+
+  @media (max-width: 360px) {
+    .profile-stats-nav.porsche-stats .heading {
+      font-size: 9px;
+      letter-spacing: 0.05em;
+    }
+
+    .profile-stats-nav.porsche-stats .subtitle {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<nav class="level is-mobile profile-stats-nav porsche-stats" aria-label="Profile statistics">
+  <div class="level-item has-text-centered">
+    <div class="stat-stack">
+      <p class="heading">Subscribers</p>
+      <p class="subtitle">{{ followers_count }}</p>
+    </div>
+  </div>
+
+  <div class="level-item has-text-centered">
+    <div class="stat-stack">
+      <p class="heading">Subscribing</p>
+      <p class="subtitle">{{ following_count }}</p>
+    </div>
+  </div>
+
+  <div class="level-item has-text-centered">
+    <div class="stat-stack">
+      <p class="heading">Posts</p>
+      <p class="subtitle">{{ posts_count }}</p>
+    </div>
+  </div>
+
+  <div class="level-item has-text-centered">
+    <div class="stat-stack">
+      <p class="heading">Likes</p>
+      <p class="subtitle">{{ likes_count }}</p>
+    </div>
+  </div>
+</nav>
+
+
                 </div>
                 {% else %}
                 {% endif %}

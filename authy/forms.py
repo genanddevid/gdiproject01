@@ -102,7 +102,7 @@ class EditProfileForm(forms.ModelForm):
     widget=forms.Textarea(
         attrs={
             'class': 'textarea',
-            'rows': 1,
+            'rows': 2,
             'placeholder': 'Write a short bio...',
         }
     ),

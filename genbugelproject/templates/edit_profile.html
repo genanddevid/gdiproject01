@@ -2,7 +2,7 @@
 {% load static %}
 {% block content %}
 
-<div class="section" style="padding-top: 0px; padding-bottom: 20px;">
+<div class="section" style="padding-top: 0px; padding-bottom: 10px;">
   <div class="container">
 
 <div>
@@ -80,7 +80,7 @@
                 </div>
               {% endif %}
 
-              <div class="field mt-5">
+              <div class="field mt-5 form-actions-sticky">
                 <p class="control has-text-centered">
                   <button type="submit" class="button is-fullwidth ig-submit-btn"
                  style="background-color: #1a1a1a; border-color: #1a1a1a; color: #fff;" >
@@ -267,6 +267,15 @@
     border-bottom: none !important;
   }
   .card-content { padding: 20px 18px 32px; }
+
+  .form-actions-sticky {
+  position: sticky;
+  bottom: 0;
+  background: #ffffff;
+  padding: 12px 0;
+  border-top: 1px solid #efefef;
+  z-index: 10;
+}
 }
 </style>
 

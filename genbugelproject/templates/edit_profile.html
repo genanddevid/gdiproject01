@@ -52,7 +52,7 @@
       id="{{ form.picture.html_name }}-clear_id"
       hidden
     >
-    <span class="material-icons remove-photo-icon">delete_outline</span>
+    <span class="material-icons remove-photo-icon">delete</span>
     <span class="remove-photo-text">Remove photo</span>
   </label>
 {% endif %}
@@ -323,8 +323,8 @@
   font-size: 14px;
   font-weight: 500;
   color: #333333;
-  background-color: #f5f5f5;
-  border: 1px solid #f5f5f5;
+  background-color: #ebebeb;
+  border: 1px solid #dbdbdb;
   border-radius: 8px;
   cursor: pointer;
   margin-bottom: 0;
@@ -334,7 +334,7 @@
 
 .upload-photo-btn:hover {
   background-color: #ebebeb;
-  border-color: #b5b5b5;
+  border-color: #dbdbdb;
 }
 
 .upload-photo-btn:active {
@@ -357,13 +357,13 @@
 }
 
 .remove-photo-btn:hover {
-  color: #e53935;
+  color: #555;
 }
 
 /* Checked state (photo marked for removal) */
 .remove-photo-btn input:checked ~ .remove-photo-icon,
 .remove-photo-btn input:checked ~ .remove-photo-text {
-  color: #e53935;
+  color: #555;
   font-weight: 600;
 }
   

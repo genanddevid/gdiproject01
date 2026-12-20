@@ -403,7 +403,7 @@ time,
         class="has-text-black">
 {% if request.user.profile.picture %}
       <img src="{{ request.user.profile.picture.url }}" 
-      style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: top;"
+      style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: center;"
            alt="Profile Picture">
            {% else %}
       <span class="material-icons">account_circle</span>

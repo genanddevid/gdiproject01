@@ -28,27 +28,48 @@
               
               <div class="field">
   <label class="label is-medium">Profile Picture</label>
-  <div class="control ig-picture-field">
+  <div class="control ig-picture-field" style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
 
-    <!-- Custom file upload button -->
-    <label class="button is-small is-light">
-      Upload new photo
-      <input
-        type="file"
-        name="{{ form.picture.html_name }}"
-        id="{{ form.picture.id_for_label }}"
-        accept="image/*"
-        hidden
-      >
-    </label>
-
-    <!-- Custom remove checkbox (only if a photo already exists) -->
-    {% if form.instance.picture %}
-      <label class="checkbox ml-3" style="font-size: 14px; color: #262626;">
-        <input type="checkbox" name="{{ form.picture.html_name }}-clear" id="{{ form.picture.html_name }}-clear_id">
-        Remove photo
+    <!-- Left side: button + checkbox -->
+    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <label class="button is-small is-light" style="margin-bottom: 0;">
+        Upload new photo
+        <input
+          type="file"
+          name="{{ form.picture.html_name }}"
+          id="{{ form.picture.id_for_label }}"
+          accept="image/*"
+          hidden
+        >
       </label>
-    {% endif %}
+
+      {% if form.instance.picture %}
+        <label class="checkbox" style="font-size: 14px; color: #262626;">
+          <input
+            type="checkbox"
+            name="{{ form.picture.html_name }}-clear"
+            id="{{ form.picture.html_name }}-clear_id"
+          >
+          Remove photo
+        </label>
+      {% endif %}
+    </div>
+
+    <!-- Right side: live preview thumbnail -->
+    <div style="width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #efefef; border: 1px solid #dbdbdb; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+      <img
+        id="profile-pic-preview"
+        src="{% if form.instance.picture %}{{ form.instance.picture.url }}{% endif %}"
+        alt="Profile preview"
+        style="width: 100%; height: 100%; object-fit: cover; {% if not form.instance.picture %}display: none;{% endif %}"
+      >
+      <span
+        id="profile-pic-placeholder"
+        style="font-size: 11px; color: #8e8e8e; {% if form.instance.picture %}display: none;{% endif %}"
+      >
+        No photo
+      </span>
+    </div>
 
   </div>
 </div>
@@ -292,5 +313,58 @@
   
 }
 </style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const fileInput = document.getElementById("{{ form.picture.id_for_label }}");
+  const clearCheckbox = document.getElementById("{{ form.picture.html_name }}-clear_id");
+  const previewImg = document.getElementById("profile-pic-preview");
+  const placeholder = document.getElementById("profile-pic-placeholder");
+
+  const originalSrc = previewImg.getAttribute("src") || "";
+
+  function showImage(src) {
+    previewImg.src = src;
+    previewImg.style.display = "block";
+    placeholder.style.display = "none";
+  }
+
+  function showPlaceholder() {
+    previewImg.style.display = "none";
+    placeholder.style.display = "block";
+  }
+
+  // When a new file is selected
+  if (fileInput) {
+    fileInput.addEventListener("change", function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        showImage(e.target.result);
+      };
+      reader.readAsDataURL(file);
+
+      // Uncheck "Remove photo" if user picked a new one
+      if (clearCheckbox) {
+        clearCheckbox.checked = false;
+      }
+    });
+  }
+
+  // When "Remove photo" is toggled
+  if (clearCheckbox) {
+    clearCheckbox.addEventListener("change", function () {
+      if (this.checked) {
+        if (fileInput) fileInput.value = "";
+        showPlaceholder();
+      } else if (originalSrc) {
+        showImage(originalSrc);
+      }
+    });
+  }
+});
+</script>
 
 {% endblock %}

@@ -25,12 +25,33 @@
               <h3 class="title is-4 has-text-centered mb-5" 
               style="-webkit-touch-callout: none; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;">Edit Profile</h3>
 
+              
               <div class="field">
-                <label class="label is-medium">Profile Photo</label>
-                <div class="control ig-picture-field">
-                  {{ form.picture }}
-                </div>
-              </div>
+  <label class="label is-medium">Profile Picture</label>
+  <div class="control ig-picture-field">
+
+    <!-- Custom file upload button -->
+    <label class="button is-small is-light">
+      Upload new photo
+      <input
+        type="file"
+        name="{{ form.picture.html_name }}"
+        id="{{ form.picture.id_for_label }}"
+        accept="image/*"
+        hidden
+      >
+    </label>
+
+    <!-- Custom remove checkbox (only if a photo already exists) -->
+    {% if form.instance.picture %}
+      <label class="checkbox ml-3" style="font-size: 14px; color: #262626;">
+        <input type="checkbox" name="{{ form.picture.html_name }}-clear" id="{{ form.picture.html_name }}-clear_id">
+        Remove photo
+      </label>
+    {% endif %}
+
+  </div>
+</div>
 
               <div class="field">
                 <label class="label is-medium">First Name</label>

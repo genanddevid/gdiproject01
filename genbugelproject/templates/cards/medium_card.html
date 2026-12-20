@@ -1,7 +1,17 @@
  
 
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+
 <style>
-  
+  /* Ensure Google Sans applies cleanly to the caption and its link */
+  .leadcaption,
+  .leadcaption a {
+    font-family: 'Google Sans', 'Roboto', Arial, sans-serif !important;
+  }
+
   @media (max-width: 768px) {
     .box {
       margin: 0 !important;
@@ -9,7 +19,6 @@
       max-width: 100% !important;
       padding-left: 0px !important;
       margin-top: -5px !important;
-    
     }
 
     .columns {
@@ -25,7 +34,6 @@
     .leadphoto {
       width: 110px !important;
       height: 110px !important;
-      
     }
 
     .leadcaption {
@@ -41,13 +49,9 @@
       height: 4.05em !important;
     }
   }
+</style>
 
-
-
-  </style>
-
-
-  <!-- Medium Card -->
+<!-- Medium Card -->
 <div class="box tight-box" style="background-color: rgb(255, 255, 255); 
 box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !important;">
   <article class="media">
@@ -55,7 +59,7 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
 
       <!-- Left: Photo Heading of Article -->
       <div class="leadphoto" style="width: 90px; height: 90px;">
-        <a href="{{ post.get_absolute_url }} " onclick="openPostModal('{{ post.id }}')" style="-webkit-tap-highlight-color: transparent;">
+        <a href="{{ post.get_absolute_url }}" onclick="openPostModal('{{ post.id }}')" style="-webkit-tap-highlight-color: transparent;">
           <img src="{{ post.picture.url }}" alt="Article Image" 
                style="width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 8.2px;" />
         </a>
@@ -70,52 +74,51 @@ box-shadow: none; border-radius: 0; margin-bottom: 0; padding-right: 20px !impor
             <div class="media-left">
               <a href="{% url 'profile' post.user.username %}" onclick="event.stopPropagation();" style="-webkit-tap-highlight-color: transparent;">
                 <figure class="image is-20x20" style="margin: 0; line-height: 20px;">
-
                   {% if post.user.profile.picture %}
-        <img class="is-rounded"
-             src="{{ post.user.profile.picture.url }}"
-             style="width: 20px; height: 20px; object-fit: cover; background-color: #6d6d6d;">
-      {% else %}
-        <span class="material-icons"
-              style="width: 20px; height: 20px; font-size: 30px;
-                     display: flex; align-items: center; justify-content: center;
-                     border-radius: 50%; background-color: #6d6d6d; color: #d9d9d9;">
-          account_circle
-        </span>
-      {% endif %}
+                    <img class="is-rounded"
+                         src="{{ post.user.profile.picture.url }}"
+                         style="width: 20px; height: 20px; object-fit: cover; background-color: #6d6d6d;">
+                  {% else %}
+                    <span class="material-icons"
+                          style="width: 20px; height: 20px; font-size: 30px;
+                                 display: flex; align-items: center; justify-content: center;
+                                 border-radius: 50%; background-color: #6d6d6d; color: #d9d9d9;">
+                      account_circle
+                    </span>
+                  {% endif %}
                 </figure>
               </a>                           
             </div>
             <div class="media-content" style="margin-left: -10px; margin-top: -3px; overflow: hidden; align-self: center;">
               <a href="{% url 'profile' post.user.username %}" onclick="event.stopPropagation();" style="-webkit-tap-highlight-color: transparent;">
                 {% if post.user.profile.first_name %}
-                <p class="title is-4" style="color:rgb(90, 90, 90); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">
-                  {{ post.user.profile.first_name }} {{ post.user.profile.last_name }}
-                </p>
+                  <p class="title is-4" style="color:rgb(90, 90, 90); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">
+                    {{ post.user.profile.first_name }} {{ post.user.profile.last_name }}
+                  </p>
                 {% else %}
-                <p class="title is-4" style="color:rgb(90, 90, 90); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">{{ post.user.username }}</p>
+                  <p class="title is-4" style="color:rgb(90, 90, 90); font-weight:100; letter-spacing: -0.4px; font-size: 11px; margin: 0; font-family: 'Inter', sans-serif;">{{ post.user.username }}</p>
                 {% endif %}
               </a>
             </div>
           </div>
+
           <!-- Caption -->
           <div class="leadcaption" style="margin-top: 0px; font-size: 15.17px; display: -webkit-box; -webkit-box-orient: vertical; 
           -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; text-overflow: ellipsis; line-height: 1.35em; 
           height: 2.9em;">
             <a href="{{ post.get_absolute_url }}" style="font-weight: 400; color: rgb(0, 0, 0); letter-spacing: -0.6px; 
-            font-family: 'Google Sans', 'Google Sans Text', 'Roboto', Arial, sans-serif;">
+            font-family: 'Google Sans', 'Roboto', Arial, sans-serif;">
               {{ post.caption }}
             </a>
           </div>
        
-        <!-- Time -->
-     
-        <time datetime="{{ post.posted|date:'c' }}"
-  style="margin-top: 7px; font-size: 11px; color: rgb(90, 90, 90); font-weight: 100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif;">
-  {{ post.posted|date:"N j, Y" }}<span style="display: inline-block; margin: 0 3px; font-weight: 700; color: #3a3a3a;">&middot;</span>{{ post.posted|time:"g:i A" }}
-</time>
+          <!-- Time -->
+          <time datetime="{{ post.posted|date:'c' }}"
+            style="margin-top: 7px; font-size: 11px; color: rgb(90, 90, 90); font-weight: 100; letter-spacing: -0.4px; font-family: 'Inter', sans-serif;">
+            {{ post.posted|date:"N j, Y" }}<span style="display: inline-block; margin: 0 3px; font-weight: 700; color: #3a3a3a;">&middot;</span>{{ post.posted|time:"g:i A" }}
+          </time>
 
-         </div>
+        </div>
       </div> 
     </div>
   </article>

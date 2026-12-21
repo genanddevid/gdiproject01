@@ -687,6 +687,29 @@ color:#222222; font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', s
   height: auto;
 }
 
+/* Match comment & reply body text to #modal-comment-form textarea */
+.comment-wrapper .media-content > .content > p,
+.replies-section .media-content > .content > p {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Keep author names & timestamps consistent across comments and replies */
+.comment-wrapper .comment-author-name,
+.replies-section .comment-author-name {
+  font-size: 0.9rem !important;
+}
+
+.comment-wrapper .time-posted,
+.replies-section .time-posted {
+  font-size: 0.7rem !important;
+}
+
+/* Optional: match the inline reply textareas too */
+.reply-form-container textarea {
+  font-size: 14px;
+}
+
 </style>
 
 

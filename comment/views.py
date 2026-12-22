@@ -37,10 +37,10 @@ def submit_reply(request, comment_id):
 
     if content:
 
-        username = parent_comment.user.username
-        if not content.lower().startswith(f"@{username.lower()}"):
+        if not content.startswith('@'):
+            username = parent_comment.user.username
             content = f"@{username} {content}"
-
+            
         # Always attach the reply to the top-level comment (i.e., root comment)
         root_comment = parent_comment.parent if parent_comment.parent else parent_comment
         Comment.objects.create(

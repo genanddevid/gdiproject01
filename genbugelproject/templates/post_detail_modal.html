@@ -909,8 +909,8 @@ data-comment-id="{{ comment.id }}">
                           style="display: none; margin-left: 30px;">
                           <form method="POST" action="{% url 'submit_reply' reply.id %}">
                             {% csrf_token %}
-                            <textarea name="reply" rows="2" style="width: 100%;"> @{{ reply.user.profile.first_name }} {{ reply.user.profile.last_name }} 
-                            </textarea>
+                            
+                            <textarea name="reply" rows="2" style="width: 100%;">@{% if reply.user.profile.first_name %}{{ reply.user.profile.first_name }} {{ reply.user.profile.last_name }}{% else %}{{ reply.user.username }}{% endif %} </textarea>
                             <button type="submit">Submit</button>
                           </form>
                         </div>
@@ -970,8 +970,8 @@ data-comment-id="{{ comment.id }}">
                             style="display: none; margin-left: 30px;">
                             <form method="POST" action="{% url 'submit_reply' reply.id %}">
                               {% csrf_token %}
-                              <textarea name="reply" rows="2" style="width: 100%;"> @{{ reply.user.profile.first_name }} {{ reply.user.profile.last_name }} 
-                              </textarea>
+                              
+                              <textarea name="reply" rows="2" style="width: 100%;">@{% if reply.user.profile.first_name %}{{ reply.user.profile.first_name }} {{ reply.user.profile.last_name }}{% else %}{{ reply.user.username }}{% endif %} </textarea>
                               <button type="submit">Submit</button>
                             </form>
                           </div>

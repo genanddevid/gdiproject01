@@ -5,7 +5,7 @@
 {% load static %}
 {% load youtube_extras %}
 {% load filters %}
-{% load time_extras %}
+
 
 <!--{% load custom_filters %}-->
 
@@ -758,8 +758,8 @@ data-comment-id="{{ comment.id }}">
                       
                   <span style="margin: 0; color: #636363;">•</span>
                   <span class="time-posted" style="font-size: 0.7rem; font-weight: 100; letter-spacing: 0.1px;">
-                    {{ comment.date|short_ago }} 
-                    
+                    {{ comment.date|timesince }} 
+                    ago
                   </span>
                 </span>                                    
                 {{ comment.body }}    
@@ -888,8 +888,8 @@ data-comment-id="{{ comment.id }}">
                           {{ reply.user.profile.first_name }} {{ reply.user.profile.last_name }}{% else %}{{ reply.user.username }}{% endif %}</span>
                           <span style="margin: 0; color: #636363;">•</span>
                           <span class="time-posted" style="font-size: 0.7rem; font-weight: 100; letter-spacing: 0.1px;">
-                    {{ reply.date|short_ago }} 
-                    
+                    {{ reply.date|timesince }} 
+                    ago
                   </span>    
                   </span>             
                           {{ reply.body }}
@@ -948,7 +948,8 @@ data-comment-id="{{ comment.id }}">
                             {% if reply.user.profile.first_name %}{{ reply.user.profile.first_name }} {{ reply.user.profile.last_name }}{% else %}{{ reply.user.username }}{% endif %}</span>
                             <span style="margin: 0; color: #636363;">•</span>
                           <span class="time-posted" style="font-size: 0.7rem; font-weight: 100; letter-spacing: 0.1px;">
-                    {{ reply.date|short_ago }}
+                    {{ reply.date|timesince }} 
+                    ago
                   </span>
                   </span>
                             

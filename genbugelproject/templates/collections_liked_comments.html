@@ -162,7 +162,7 @@
         <span class="comment-author-name">
           {% if comment.user.profile.first_name %}{{ comment.user.profile.first_name }} {{ comment.user.profile.last_name }}{% else %}{{ comment.user.username }}{% endif %}
         </span>
-        <span class="comment-date">{{ comment.date|timesince }} ago</span>
+        <span class="comment-date">{{ comment.date|short_ago }}</span>
       </div>
       
       <div class="comment-body">{{ comment.body }}</div>

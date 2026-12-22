@@ -591,8 +591,8 @@ id="{% if comment.user == request.user %}my-comment-{{ comment.id }}{% endif %}"
                       
                   <span style="margin: 0; color: #cfcdcd;">•</span>
                   <span class="time-posted" style="font-size: 0.7rem; font-weight: 100; letter-spacing: 0.1px;">
-                    {{ comment.date|timesince }} 
-                    ago
+                    {{ comment.date|short_ago }} 
+                    
                   </span>
                 </span>                                    
                 {{ comment.body }}    

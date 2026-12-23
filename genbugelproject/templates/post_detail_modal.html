@@ -756,8 +756,8 @@ data-comment-id="{{ comment.id }}">
                     {% endif %}
                   </span>
                       
-                  <span style="margin: 0; color: #636363;">•</span>
-                  <span class="time-posted" style="font-size: 0.7rem; font-weight: 100; letter-spacing: 0.1px;">
+                  <span style="margin: 0; color: #707070;">•</span>
+                  <span class="time-posted" style="font-size: 0.7rem; font-weight: 100; color: #707070; letter-spacing: 0.1px;">
                     {{ comment.date|short_ago }} 
                   </span>
                 </span>                                    
@@ -885,8 +885,8 @@ data-comment-id="{{ comment.id }}">
                           letter-spacing: 0.1px;">
                           {% if reply.user.profile.first_name %}
                           {{ reply.user.profile.first_name }} {{ reply.user.profile.last_name }}{% else %}{{ reply.user.username }}{% endif %}</span>
-                          <span style="margin: 0; color: #636363;">•</span>
-                          <span class="time-posted" style="font-size: 0.7rem; font-weight: 100; letter-spacing: 0.1px;">
+                          <span style="margin: 0; color: #707070;">•</span>
+                          <span class="time-posted" style="font-size: 0.7rem; font-weight: 100; color: #707070; letter-spacing: 0.1px;">
                     {{ reply.date|short_ago }} 
                   </span>    
                   </span>             
@@ -944,8 +944,8 @@ data-comment-id="{{ comment.id }}">
                           letter-spacing: 0.1px;">
                             <!--<strong>{{ reply.user.profile.first_name }} {{ reply.user.profile.last_name }}</strong>-->
                             {% if reply.user.profile.first_name %}{{ reply.user.profile.first_name }} {{ reply.user.profile.last_name }}{% else %}{{ reply.user.username }}{% endif %}</span>
-                            <span style="margin: 0; color: #636363;">•</span>
-                          <span class="time-posted" style="font-size: 0.7rem; font-weight: 100; letter-spacing: 0.1px;">
+                            <span style="margin: 0; color: #707070;">•</span>
+                          <span class="time-posted" style="font-size: 0.7rem; font-weight: 100; color: #707070; letter-spacing: 0.1px;">
                     {{ reply.date|short_ago }}
                   </span>
                   </span>
@@ -970,7 +970,8 @@ data-comment-id="{{ comment.id }}">
                               {% csrf_token %}
                               
                               <textarea name="reply" rows="2" style="width: 100%;">@{% if reply.user.profile.first_name %}{{ reply.user.profile.first_name }} {{ reply.user.profile.last_name }}{% else %}{{ reply.user.username }}{% endif %} </textarea>
-                              <button type="submit">Submit</button>
+                              <button type="submit"
+                              >Submit</button>
                             </form>
                           </div>
                         </div>

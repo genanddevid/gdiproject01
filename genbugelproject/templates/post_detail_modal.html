@@ -6,6 +6,7 @@
 {% load youtube_extras %}
 {% load filters %}
 {% load time_extras %}
+{% load mention_extras %}
 
 <!--{% load custom_filters %}-->
 
@@ -761,7 +762,7 @@ data-comment-id="{{ comment.id }}">
                     {{ comment.date|short_ago }} 
                   </span>
                 </span>                                    
-                {{ comment.body }}    
+                   {% comment_text comment comment %}
 
                 <div style="height: 0.01rem;"></div> <!-- Adjustable spacer -->
                 
@@ -890,7 +891,7 @@ data-comment-id="{{ comment.id }}">
                     {{ reply.date|short_ago }} 
                   </span>    
                   </span>             
-                          {{ reply.body }}
+                          {% comment_text reply comment %}
                         </p>
 
                         <small style="display: flex; gap: 10px;">
@@ -950,7 +951,7 @@ data-comment-id="{{ comment.id }}">
                   </span>
                   </span>
                             
-                            {{ reply.body }}
+                            {% comment_text reply comment %}
                           </p>
 
                           <small style="display: flex; gap: 10px;">

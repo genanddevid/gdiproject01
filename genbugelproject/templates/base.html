@@ -2824,6 +2824,28 @@ document.getElementById('writeword-btn').addEventListener('click', function(e) {
   document.querySelectorAll('.instagram-wrapper').forEach(watchInstagramWrapper);
 })();
 </script>
+<style>
+.mention-link {
+  color: #0d5cab;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+</style>
+<script>
+document.addEventListener('click', function (e) {
+  const m = e.target.closest && e.target.closest('.mention-link');
+  if (!m || !m.dataset.url) return;
+  e.preventDefault();
+  e.stopPropagation();
+  window.location.href = m.dataset.url;
+}, true);
+document.addEventListener('contextmenu', function (e) {
+  if (e.target.closest && e.target.closest('.mention-link')) e.preventDefault();
+}, true);
+</script>
 
 
 </body>

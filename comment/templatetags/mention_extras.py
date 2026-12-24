@@ -1,61 +1,80 @@
 import re
 from django import template
+from django.urls import reverse, NoReverseMatch
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
 
 register = template.Library()
 
 
-def _names_for(user):
-    names = set()
-    if user is None:
-        return names
-    username = (getattr(user, 'username', '') or '').strip()
-    if username:
-        names.add(username)
-    profile = getattr(user, 'profile', None)
-    if profile is not None:
-        first = (profile.first_name or '').strip()
-        last = (profile.last_name or '').strip()
-        full = f"{first} {last}".strip()
-        if full:
-            names.add(full)
-    return names
+def _root_of(item):
+    root = item
+    for _ in range(10):
+        if getattr(root, 'parent_id', None) and root.parent is not None:
+            root = root.parent
+        else:
+            break
+    return root
 
 
-def _thread_names(root):
-    names = _names_for(root.user)
-    for reply in root.replies.select_related('user__profile'):
-        names |= _names_for(reply.user)
-    return names
+def _thread_map(root):
+    """Maps lowercase display names and usernames in this thread to the real username."""
+    display = {}
+    usernames = {}
+    users = [root.user] + [r.user for r in root.replies.select_related('user__profile')]
+    for user in users:
+        if user is None:
+            continue
+        usernames[user.username.lower()] = user.username
+        profile = getattr(user, 'profile', None)
+        if profile is not None:
+            first = (profile.first_name or '').strip()
+            last = (profile.last_name or '').strip()
+            full = f"{first} {last}".strip()
+            if full:
+                display.setdefault(full.lower(), user.username)
+    merged = dict(display)
+    merged.update(usernames)  # a username always wins over a display name
+    return merged
 
 
 @register.simple_tag(takes_context=True)
-def comment_text(context, item, root):
+def comment_text(context, item, root=None):
     body = item.body or ''
     if '@' not in body:
         return escape(body)
 
-    cache = context.render_context.get('_mention_names')
+    thread_root = _root_of(root or item)
+
+    cache = context.render_context.get('_mention_maps')
     if cache is None:
         cache = {}
-        context.render_context['_mention_names'] = cache
-    if root.pk not in cache:
-        cache[root.pk] = _thread_names(root)
+        context.render_context['_mention_maps'] = cache
+    if thread_root.pk not in cache:
+        cache[thread_root.pk] = _thread_map(thread_root)
 
-    names = sorted(cache[root.pk], key=len, reverse=True)
-    if not names:
+    mapping = cache[thread_root.pk]
+    if not mapping:
         return escape(body)
 
+    names = sorted(mapping.keys(), key=len, reverse=True)
     pattern = re.compile(
         r'(?<!\w)@(?:' + '|'.join(re.escape(n) for n in names) + r')(?!\w)',
         re.IGNORECASE,
     )
+
     out = []
     last = 0
     for m in pattern.finditer(body):
         out.append(escape(body[last:m.start()]))
-        out.append('<span style="color:#0d5cab;">' + escape(m.group(0)) + '</span>')
+        username = mapping.get(m.group(0)[1:].lower())
+        url = ''
+        if username:
+            try:
+                url = reverse('profile', args=[username])
+            except NoReverseMatch:
+                url = ''
+        out.append('<span class="mention-link" data-url="' + escape(url) + '">' + escape(m.group(0)) + '</span>')
         last = m.end()
     out.append(escape(body[last:]))
     return mark_safe(''.join(out))

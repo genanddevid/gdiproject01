@@ -866,7 +866,7 @@ data-comment-id="{{ comment.id }}">
                 <div class="replies-section" id="replies-{{ comment.id }}" style="display: none;">
 
                   {% for reply in comment.replies.all|slice:":4" %}
-                  <article class="media">
+                  <article class="media" id="comment-{{ reply.id }}">
                     <figure class="media-left">
                       <p class="image is-24x24">
                         <img class="is-rounded"
@@ -924,7 +924,7 @@ data-comment-id="{{ comment.id }}">
                   <div id="extra-replies-{{ comment.id }}" style="display: none;">
 
                     {% for reply in comment.replies.all|slice:"4:" %}
-                    <article class="media">
+                    <article class="media" id="comment-{{ reply.id }}">
                       <figure class="media-left">
                         <p class="image is-24x24">
                           <img class="is-rounded"

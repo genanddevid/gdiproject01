@@ -336,7 +336,30 @@ function scrollToComment(commentId) {
     const performScroll = () => {
         const commentEl = document.getElementById('comment-' + commentId)
                        || document.getElementById('my-comment-' + commentId)
-                       || document.querySelector(`[data-comment-id="${commentId}"]`);
+                       || (modalContent && modalContent.querySelector(`[data-comment-id="${commentId}"]`));
+
+        if (commentEl && modalContent) {
+            // Open anything collapsed around the target so it can be measured
+            if (commentEl.closest('.comment-wrapper.is-hidden')) {
+                modalContent.querySelectorAll('.comment-wrapper.is-hidden').forEach(el => el.classList.remove('is-hidden'));
+                const bar = modalContent.querySelector('#viewcomments-bar');
+                if (bar) bar.style.display = 'none';
+            }
+            const repliesSection = commentEl.closest('.replies-section');
+            if (repliesSection) {
+                repliesSection.style.display = 'block';
+                const rootId = repliesSection.id.replace('replies-', '');
+                const toggle = modalContent.querySelector(`.view-replies-btn[data-comment-id="${rootId}"]`);
+                if (toggle) toggle.textContent = 'Hide replies';
+                const extra = commentEl.closest('[id^="extra-replies-"]');
+                if (extra) {
+                    extra.style.display = 'block';
+                    const moreBtn = modalContent.querySelector(`.show-more-replies-btn[data-comment-id="${rootId}"]`);
+                    if (moreBtn) moreBtn.style.display = 'none';
+                }
+            }
+        }
+
         
         if (commentEl && modalContent) {
             const offsetTop = commentEl.getBoundingClientRect().top - modalContent.getBoundingClientRect().top + modalContent.scrollTop - 20;

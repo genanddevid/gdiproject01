@@ -2847,6 +2847,36 @@ document.addEventListener('contextmenu', function (e) {
 }, true);
 </script>
 
+<script>
+(function () {
+  const LABEL = /^View\s+(?:replies\s*\((\d+)\)|(\d+)\s+repl(?:y|ies))$/i;
+
+  function fixLabel(btn) {
+    const m = btn.textContent.trim().match(LABEL);
+    if (!m) return;
+    const n = parseInt(m[1] || m[2], 10);
+    const wanted = n === 1 ? 'View 1 reply' : 'View ' + n + ' replies';
+    if (btn.textContent.trim() !== wanted) btn.textContent = wanted;
+  }
+
+  function fixWithin(root) {
+    if (root.matches && root.matches('.view-replies-btn')) fixLabel(root);
+    if (root.querySelectorAll) root.querySelectorAll('.view-replies-btn').forEach(fixLabel);
+  }
+
+  new MutationObserver(function (mutations) {
+    mutations.forEach(function (mut) {
+      const t = mut.target.nodeType === 3 ? mut.target.parentElement : mut.target;
+      const btn = t && t.closest ? t.closest('.view-replies-btn') : null;
+      if (btn) fixLabel(btn);
+      mut.addedNodes.forEach(function (n) { if (n.nodeType === 1) fixWithin(n); });
+    });
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  fixWithin(document);
+})();
+</script>
+
 
 </body>
 

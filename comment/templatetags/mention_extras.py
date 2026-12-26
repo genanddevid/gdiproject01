@@ -78,3 +78,15 @@ def comment_text(context, item, root=None):
         last = m.end()
     out.append(escape(body[last:]))
     return mark_safe(''.join(out))
+
+@register.filter
+def liked_by(comment, user):
+    if not user or not getattr(user, 'is_authenticated', False):
+        return False
+    try:
+        return comment.likes.filter(user=user).exists()
+    except Exception:
+        try:
+            return comment.likes.filter(pk=user.pk).exists()
+        except Exception:
+            return False

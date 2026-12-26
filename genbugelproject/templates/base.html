@@ -2989,6 +2989,75 @@ document.addEventListener('contextmenu', function (e) {
 })();
 </script>
 
+<style>
+/* ---- Comment section design, part 2 ---- */
+.comment-wrapper .media-content .comment-author-name,
+.comment-wrapper .media-content .time-posted,
+.comment-wrapper .media-content .content > p,
+.comment-wrapper .media-content small {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Name and time */
+.comment-wrapper .media-content .content > p > span:first-child { gap: 6px !important; margin-bottom: 2px; }
+.comment-wrapper .media-content .comment-author-name {
+  font-size: 13.5px !important; font-weight: 600 !important;
+  letter-spacing: -0.1px !important; line-height: 1.3; color: #111 !important;
+}
+.comment-wrapper .media-content .comment-author-name + span { color: #b4b4b4 !important; margin: 0 !important; }
+.comment-wrapper .media-content .time-posted {
+  font-size: 12px !important; font-weight: 400 !important; letter-spacing: 0 !important; color: #8e8e8e !important;
+}
+
+/* Comment and reply text */
+.comment-wrapper .media-content .content > p {
+  font-size: 14.5px !important; line-height: 1.5 !important; font-weight: 400;
+  color: #262626 !important; letter-spacing: -0.1px; word-spacing: 0;
+  margin-bottom: 0 !important;
+  overflow-wrap: anywhere;
+}
+.mention-link { font-weight: 500; }
+
+/* Gap between the text and Like / Reply / View replies (was too big) */
+.comment-wrapper .media-content small { margin-top: 6px !important; }
+
+/* Gap between a comment's actions and its first reply (was too tight) */
+.comment-wrapper .media-content .replies-section { margin-top: 16px !important; }
+
+/* Keep the typing boxes matching the new text */
+#modal-comment-form textarea,
+.comment-wrapper .reply-form-container textarea {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 14.5px !important; font-weight: 400 !important;
+}
+</style>
+
+
+<script>
+(function () {
+  function openPostId() {
+    const body = document.getElementById('modalBody');
+    if (!body) return null;
+    const el = body.querySelector('#modal-comment-form, #share-btn, .like-post-btn, .save-post-btn');
+    return el ? el.dataset.postId : null;
+  }
+  function dropCachedCopy() {
+    try {
+      const id = openPostId();
+      if (id && typeof postCache !== 'undefined') delete postCache[id];
+    } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('#modalBody .like-btn, #modalBody .like-post-btn, #modalBody .save-post-btn')) dropCachedCopy();
+  }, true);
+  document.addEventListener('submit', function (e) {
+    if (e.target.closest && e.target.closest('#modalBody')) dropCachedCopy();
+  }, true);
+})();
+</script>
+
 
 </body>
 
